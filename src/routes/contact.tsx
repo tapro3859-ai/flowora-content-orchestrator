@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Faq } from "@/components/site/Faq";
 import { PageHeader } from "@/components/site/Section";
 import { CONTACT, whatsappLink } from "@/lib/site";
 
@@ -35,11 +36,14 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const { service } = Route.useSearch();
-  const [form, setForm] = useState({ name: "", company: "", service: service ?? "publishing", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", company: "", service: service ?? "publishing", message: "" });
+  const [sent, setSent] = useState<null | "whatsapp">(null);
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const label = SERVICES.find((s) => s.id === form.service)?.label ?? "";
   const composed = [
     "Hello FLOZERA,",
     form.name.trim() && `My name is ${form.name.trim()}${form.company.trim() ? ` from ${form.company.trim()}` : ""}.`,
+    form.email.trim() && `Email: ${form.email.trim()}`,
     `I'm interested in: ${label}.`,
     form.message.trim(),
   ]
@@ -51,7 +55,7 @@ function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Talk to FLOZERA."
+        title="Let's build something smarter, together."
         description="Tell us how your team works today. We'll review what can be automated, which integrations are needed, and how maintenance would work."
       />
       <section className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
@@ -66,7 +70,9 @@ function ContactPage() {
           className="panel grid gap-5 rounded-3xl p-5 sm:p-8"
           onSubmit={(e) => {
             e.preventDefault();
+            if (!form.name.trim() || !emailValid) return;
             window.open(whatsappLink(composed), "_blank", "noopener,noreferrer");
+            setSent("whatsapp");
           }}
         >
           <div>
@@ -76,15 +82,20 @@ function ContactPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
               <Label htmlFor="c-name">Name</Label>
-              <Input id="c-name" maxLength={80} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="h-10 bg-surface" />
+              <Input id="c-name" required maxLength={80} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="h-10 bg-surface" />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="c-company">Company</Label>
+              <Label htmlFor="c-company">Business</Label>
               <Input id="c-company" maxLength={80} value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="h-10 bg-surface" />
             </div>
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="c-service">Service</Label>
+            <Label htmlFor="c-email">Email</Label>
+            <Input id="c-email" type="email" required maxLength={120} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-invalid={form.email.length > 0 && !emailValid} className="h-10 bg-surface aria-invalid:border-destructive" />
+            {form.email.length > 0 && !emailValid ? <p className="text-xs text-destructive">Please enter a valid email address.</p> : null}
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="c-service">Service needed</Label>
             <select
               id="c-service"
               value={form.service}
@@ -102,6 +113,11 @@ function ContactPage() {
             <Label htmlFor="c-msg">What would you like to automate?</Label>
             <Textarea id="c-msg" rows={5} maxLength={1000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="bg-surface" placeholder="e.g. We publish 20 videos a week across Instagram and TikTok…" />
           </div>
+          {sent ? (
+            <p role="status" className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm">
+              Your message is ready in WhatsApp — just press send there. We usually reply within one business day.
+            </p>
+          ) : null}
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button type="submit" size="lg">
               <Send /> Send via WhatsApp
@@ -114,6 +130,7 @@ function ContactPage() {
           </div>
         </form>
       </section>
+      <Faq />
     </>
   );
 }

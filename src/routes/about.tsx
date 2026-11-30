@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Compass, Settings2, ShieldCheck } from "lucide-react";
+import { Founder } from "@/components/site/Founder";
 import { CtaBand, PageHeader, SectionHeading } from "@/components/site/Section";
 
 export const Route = createFileRoute("/about")({
@@ -68,6 +69,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
+      <Founder />
       <CtaBand />
     </>
   );

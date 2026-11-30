@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Faq } from "@/components/site/Faq";
+import { Founder } from "@/components/site/Founder";
 import { Hero } from "@/components/site/Hero";
 import { HowItWorks } from "@/components/site/HowItWorks";
 import { Monitoring } from "@/components/site/Monitoring";
@@ -30,6 +32,8 @@ function Index() {
       <Monitoring />
       <Services />
       <Showcase />
+      <Founder />
+      <Faq />
       <CtaBand />
     </>
   );

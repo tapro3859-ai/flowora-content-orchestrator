@@ -20,7 +20,7 @@ export function Showcase() {
         <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-3">
           {ITEMS.map(({ icon: Icon, title, text, to }) => (
             <Link key={title} to={to} className="group flex flex-col bg-card p-6 transition-colors hover:bg-surface-raised sm:p-8">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Demo concept</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Concept Demo</span>
               <Icon className="mt-8 size-6 text-primary" />
               <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
