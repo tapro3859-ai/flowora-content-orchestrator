@@ -172,7 +172,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
           <SectionHeading
             eyebrow="Primary system · Interactive demo"
             title="See Your Content Move From Upload to Publishing."
-            description="Explore a simulated publishing workflow and experience how FLOWORA organizes the process."
+            description="Explore a simulated publishing workflow and experience how FLOZERA organizes the process."
           />
         ) : null}
 
@@ -181,7 +181,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
           <div className="flex flex-col gap-4 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="min-w-0">
               <p className="truncate text-xs text-muted-foreground">
-                FLOWORA System <span className="text-border-strong">/</span> Workspace <span className="text-border-strong">/</span>{" "}
+                FLOZERA System <span className="text-border-strong">/</span> Workspace <span className="text-border-strong">/</span>{" "}
                 <span className="text-foreground">Summer campaign</span>
               </p>
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning/10 px-2.5 py-1 text-xs font-medium text-warning">
@@ -403,7 +403,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     The content package was prepared for {publishedCount} destination{publishedCount === 1 ? "" : "s"} in this demo. Nothing
-                    was uploaded or posted. In a configured FLOWORA System, publishing runs through your own connected accounts.
+                    was uploaded or posted. In a configured FLOZERA System, publishing runs through your own connected accounts.
                   </p>
                   <div className="mt-auto pt-5">
                     <Button onClick={run}>

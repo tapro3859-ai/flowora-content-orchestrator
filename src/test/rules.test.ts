@@ -29,7 +29,7 @@ describe("assistant", () => {
   it("maps every suggested question to a real answer", () => {
     for (const q of SUGGESTED_QUESTIONS) expect(detectIntent(q)).not.toBe("fallback");
     expect(detectIntent("How does automatic publishing work?")).toBe("publishing_how");
-    expect(detectIntent("How can I contact FLOWORA?")).toBe("contact");
+    expect(detectIntent("How can I contact FLOZERA?")).toBe("contact");
   });
 
   it("does not claim it contacted a human", () => {

@@ -23,13 +23,13 @@ export function HeroPreview() {
   const status = (i: number) => (stage < 3 ? "Queued" : stage === 3 ? (i % 2 ? "Queued" : "Publishing") : "Published");
 
   return (
-    <div className="panel relative w-full rounded-3xl p-4 sm:p-5" aria-label="Animated product preview of the FLOWORA publishing system">
+    <div className="panel relative w-full rounded-3xl p-4 sm:p-5" aria-label="Animated product preview of the FLOZERA publishing system">
       <div className="pointer-events-none absolute -inset-px -z-10 rounded-3xl bg-primary/10 blur-2xl" aria-hidden="true" />
 
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-success" />
-          FLOWORA System
+          FLOZERA System
           <span className="hidden rounded-full border border-border px-2 py-0.5 sm:inline">Product preview · simulated</span>
         </div>
         <div className="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-muted-foreground">

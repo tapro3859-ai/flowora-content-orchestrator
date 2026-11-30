@@ -19,7 +19,7 @@ export const NAV_ITEMS = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-export const ASSISTANT_OPEN_EVENT = "flowora:open-assistant";
+export const ASSISTANT_OPEN_EVENT = "flozera:open-assistant";
 
 export function openAssistant(question?: string) {
   window.dispatchEvent(new CustomEvent(ASSISTANT_OPEN_EVENT, { detail: { question } }));

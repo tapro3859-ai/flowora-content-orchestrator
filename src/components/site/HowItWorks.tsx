@@ -12,7 +12,7 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="border-t border-border py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading eyebrow="How the system works" title="Four steps from file to feed." description="A clear process your team can follow — the configuration and integrations are handled by FLOWORA." />
+        <SectionHeading eyebrow="How the system works" title="Four steps from file to feed." description="A clear process your team can follow — the configuration and integrations are handled by FLOZERA." />
         <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
           <span className="absolute bottom-4 left-[19px] top-4 w-px bg-gradient-to-b from-primary/60 via-border-strong to-transparent md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto md:bg-gradient-to-r" aria-hidden="true" />
           {STEPS.map(({ n, title, text, icon: Icon }) => (

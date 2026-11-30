@@ -48,7 +48,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 FLOWORA. All rights reserved.</p>
+          <p>© 2026 FLOZERA. All rights reserved.</p>
           <p>Demos on this site are simulations with sample data. Platform names belong to their owners.</p>
         </div>
       </div>

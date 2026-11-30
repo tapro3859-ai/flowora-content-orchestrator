@@ -86,13 +86,13 @@ export function Assistant() {
         type="button"
         onClick={() => setOpen(true)}
         className="group fixed bottom-4 right-4 z-50 flex items-center gap-2.5 rounded-full border border-border-strong bg-popover/95 py-2 pl-2 pr-4 text-sm font-medium shadow-elevated backdrop-blur-xl transition-all hover:border-primary/50 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-6 sm:right-6"
-        aria-label="Ask FLOWORA — open the demo assistant"
+        aria-label="Ask FLOZERA — open the demo assistant"
       >
         <span className="relative">
           <LogoMark className="size-8" />
           <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-popover bg-success" />
         </span>
-        Ask FLOWORA
+        Ask FLOZERA
       </button>
     );
   }
@@ -100,9 +100,9 @@ export function Assistant() {
   if (minimized) {
     return (
       <div className="fixed bottom-4 right-4 z-50 flex items-center gap-1 rounded-full border border-border-strong bg-popover/95 py-1.5 pl-2 pr-1.5 shadow-elevated backdrop-blur-xl sm:bottom-6 sm:right-6">
-        <button type="button" onClick={() => setMinimized(false)} className="flex items-center gap-2 rounded-full pr-2 text-sm font-medium" aria-label="Restore FLOWORA assistant">
+        <button type="button" onClick={() => setMinimized(false)} className="flex items-center gap-2 rounded-full pr-2 text-sm font-medium" aria-label="Restore FLOZERA assistant">
           <LogoMark className="size-7" />
-          FLOWORA Assistant
+          FLOZERA Assistant
           {typing ? <span className="text-xs text-muted-foreground">typing…</span> : null}
         </button>
         <IconBtn label="Restore" onClick={() => setMinimized(false)}>
@@ -118,14 +118,14 @@ export function Assistant() {
   return (
     <div
       role="dialog"
-      aria-label="FLOWORA demo assistant"
+      aria-label="FLOZERA demo assistant"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
       className="fixed inset-x-2 bottom-2 z-50 flex h-[min(38rem,calc(100dvh-1rem))] animate-fade-up flex-col overflow-hidden rounded-3xl border border-border-strong bg-popover shadow-elevated sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
     >
       <header className="flex items-center gap-2.5 border-b border-border py-3 pl-4 pr-2.5">
         <LogoMark className="size-9" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold tracking-[0.14em]">FLOWORA</p>
+          <p className="truncate text-sm font-semibold tracking-[0.14em]">FLOZERA</p>
           <p className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
             <span className="size-1.5 shrink-0 rounded-full bg-success" /> Demo Assistant · Online
           </p>

@@ -45,7 +45,7 @@ export function Services() {
         <SectionHeading
           eyebrow="Additional solutions"
           title="More systems, built the same way."
-          description="Alongside content publishing, FLOWORA builds focused automation for customer conversations, prospecting, and daily operations."
+          description="Alongside content publishing, FLOZERA builds focused automation for customer conversations, prospecting, and daily operations."
         />
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
           <ServiceCard
@@ -144,7 +144,7 @@ export function Services() {
           <ServiceCard
             icon={<Workflow className="size-5" />}
             title="Custom Business Automation"
-            text="If your team repeats the same task every day, FLOWORA can help design a system around your existing tools and business process."
+            text="If your team repeats the same task every day, FLOZERA can help design a system around your existing tools and business process."
             visual={
               <div className="relative grid grid-cols-4 gap-2 py-1">
                 <svg className="absolute inset-x-[12%] top-6 h-px w-[76%] overflow-visible" aria-hidden="true">

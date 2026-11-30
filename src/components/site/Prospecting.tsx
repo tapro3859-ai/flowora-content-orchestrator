@@ -61,7 +61,7 @@ export function Prospecting() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `flowora-sample-prospects-${result.query.categoryId}.csv`;
+    a.download = `flozera-sample-prospects-${result.query.categoryId}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -183,7 +183,7 @@ export function Prospecting() {
             </div>
             <p className="mt-4 flex gap-2 text-xs leading-relaxed text-muted-foreground">
               <Info className="mt-0.5 size-3.5 shrink-0" />
-              All records are fictional and not retrieved from Google Maps. In client projects, FLOWORA works only with authorized data
+              All records are fictional and not retrieved from Google Maps. In client projects, FLOZERA works only with authorized data
               providers, respects their terms and rate limits, and collects public business information only — no sensitive personal data.
             </p>
           </div>

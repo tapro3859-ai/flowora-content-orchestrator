@@ -51,13 +51,13 @@ export function CtaBand() {
             <p className="eyebrow">Start a conversation</p>
             <h2 className="text-display mt-4 text-3xl sm:text-4xl">Let's design the system your team actually needs.</h2>
             <p className="mt-4 text-muted-foreground">
-              Share how you publish and operate today. FLOWORA reviews what can be automated and what each
+              Share how you publish and operate today. FLOZERA reviews what can be automated and what each
               integration requires.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a href={whatsappLink("Hello FLOWORA, I'd like to discuss automating my business.")} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappLink("Hello FLOZERA, I'd like to discuss automating my business.")} target="_blank" rel="noopener noreferrer">
                 <MessageCircle /> Discuss on WhatsApp
               </a>
             </Button>

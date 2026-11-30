@@ -26,7 +26,7 @@ export function Nav() {
       )}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" aria-label="FLOWORA home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <Link to="/" aria-label="FLOZERA home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <Logo />
         </Link>
 
@@ -48,7 +48,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
-            <Link to="/contact">Talk to FLOWORA</Link>
+            <Link to="/contact">Talk to FLOZERA</Link>
           </Button>
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to="/demo">
@@ -97,7 +97,7 @@ export function Nav() {
                 </SheetClose>
                 <SheetClose asChild>
                   <Button asChild size="lg" variant="outline">
-                    <Link to="/contact">Talk to FLOWORA</Link>
+                    <Link to="/contact">Talk to FLOZERA</Link>
                   </Button>
                 </SheetClose>
               </div>

@@ -5,10 +5,10 @@ import { CtaBand, PageHeader, SectionHeading } from "@/components/site/Section";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About FLOWORA — Moroccan Automation Studio" },
-      { name: "description", content: "FLOWORA is a Moroccan software and automation studio building content publishing systems, AI agents, lead organization and custom integrations." },
-      { property: "og:title", content: "About FLOWORA — Moroccan Automation Studio" },
-      { property: "og:description", content: "FLOWORA is a Moroccan software and automation studio building content publishing systems, AI agents, lead organization and custom integrations." },
+      { title: "About FLOZERA — Our Vision for AI & Automation" },
+      { name: "description", content: "FLOZERA is a Moroccan software and automation studio building content publishing systems, AI agents, lead organization and custom integrations." },
+      { property: "og:title", content: "About FLOZERA — Our Vision for AI & Automation" },
+      { property: "og:description", content: "FLOZERA is a Moroccan software and automation studio building content publishing systems, AI agents, lead organization and custom integrations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,9 +35,9 @@ function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About"
-        title="A Moroccan studio for practical automation."
-        description="FLOWORA designs and builds software systems that remove repetitive work — starting with how businesses publish content."
+        eyebrow="About · Vision"
+        title="Building a technology company for ambitious businesses."
+        description="FLOZERA is an AI & Automation company from Morocco. Our vision: become a major technology company that helps Moroccan and international businesses solve problems, simplify work and grow."
       />
       <section className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-2">
         <SectionHeading

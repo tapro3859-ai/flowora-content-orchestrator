@@ -1,14 +1,14 @@
-# Flowora Content Orchestrator
+# Flozera Content Orchestrator
 
-FLOWORA — Premium Website Redesign & Interactive Product Experience
+FLOZERA — Premium Website Redesign & Interactive Product Experience
 
-Act as a senior product designer, creative director, and full-stack engineer from a world-class SaaS company. Transform the existing FLOWORA website into a polished, premium, fully responsive, interactive automation business website.
+Act as a senior product designer, creative director, and full-stack engineer from a world-class SaaS company. Transform the existing FLOZERA website into a polished, premium, fully responsive, interactive automation business website.
 
 Important: Implement the complete experience in one focused pass. Inspect the existing project first, reuse its current stack and working components, preserve useful functionality, and make the changes directly. Avoid unnecessary rewrites, redundant dependencies, excessive abstractions, and repeated design iterations. Prioritize the highest-quality result with the least implementation overhead.
 
 1. PRODUCT IDENTITY
 
-Brand: FLOWORA
+Brand: FLOZERA
 Business: Moroccan software and business automation studio.
 Primary product: An automated content publishing system.
 Additional services:
@@ -23,7 +23,7 @@ The content publishing system must receive the strongest visual emphasis. Other 
 
 Language: English for the main website, with a professional, concise international SaaS tone. Keep all text easy to localize later.
 
-Never display the name of any underlying workflow-engine product. Describe the technology using terms such as “FLOWORA System,” “Automation System,” “AI Agent,” and “Automated Workflow.” Do not expose internal workflow architecture, credentials, API endpoints, private implementation details, or proprietary operational steps.
+Never display the name of any underlying workflow-engine product. Describe the technology using terms such as “FLOZERA System,” “Automation System,” “AI Agent,” and “Automated Workflow.” Do not expose internal workflow architecture, credentials, API endpoints, private implementation details, or proprietary operational steps.
 
 2. VISUAL ART DIRECTION
 
@@ -49,7 +49,7 @@ Ensure perfect presentation on mobile first, including small Android screens, th
 
 3. NAVIGATION
 
-Create a polished, sticky navigation bar with the FLOWORA wordmark and a minimal custom symbol.
+Create a polished, sticky navigation bar with the FLOZERA wordmark and a minimal custom symbol.
 
 Navigation:
 
@@ -61,7 +61,7 @@ Navigation:
 - Contact
 
 Primary CTA: “See Live Demo”
-Secondary CTA: “Talk to FLOWORA”
+Secondary CTA: “Talk to FLOZERA”
 
 On mobile, use a functional accessible menu. Every navigation item must lead to the correct section or page. Smooth scrolling is welcome, but links must remain usable without animation.
 
@@ -76,7 +76,7 @@ Headline:
 “Create Once. Publish Everywhere.”
 
 Supporting text:
-“FLOWORA turns repetitive content publishing into an automated system. Prepare your video, schedule your content, and let the system handle the configured publishing process across your connected social platforms.”
+“FLOZERA turns repetitive content publishing into an automated system. Prepare your video, schedule your content, and let the system handle the configured publishing process across your connected social platforms.”
 
 Primary CTA: “Explore the Live Demo”
 Secondary CTA: “Discuss Your Business”
@@ -105,7 +105,7 @@ Section heading:
 “See Your Content Move From Upload to Publishing.”
 
 Supporting text:
-“Explore a simulated publishing workflow and experience how FLOWORA organizes the process.”
+“Explore a simulated publishing workflow and experience how FLOZERA organizes the process.”
 
 Build a polished interactive workspace containing:
 
@@ -205,7 +205,7 @@ Headline:
 “Automation That Doesn’t Get Left Alone.”
 
 Description:
-“FLOWORA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended.”
+“FLOZERA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended.”
 
 Show three concise features:
 
@@ -262,22 +262,22 @@ Respect provider terms, rate limits, privacy requirements, and applicable data-p
 
 Custom Business Automation
 
-“If your team repeats the same task every day, FLOWORA can help design a system around your existing tools and business process.”
+“If your team repeats the same task every day, FLOZERA can help design a system around your existing tools and business process.”
 
 Show a minimal workflow visualization linking a form, AI processing, a spreadsheet, and a notification.
 
 Each service card must have a working “Explore Service” or contact CTA.
 
-9. BUILT-IN FLOWORA AI ASSISTANT
+9. BUILT-IN FLOZERA AI ASSISTANT
 
 Create a floating, accessible assistant button fixed at the bottom-right of the screen. It should look like a premium support widget, not a generic chatbot bubble.
 
 Button label or tooltip:
-“Ask FLOWORA”
+“Ask FLOZERA”
 
 On click, open a polished chat panel with:
 
-- FLOWORA branding.
+- FLOZERA branding.
 - Welcome message.
 - Online indicator labelled “Demo Assistant.”
 - Close and minimize controls.
@@ -290,7 +290,7 @@ On click, open a polished chat panel with:
 
 Suggested questions:
 
-- What is the FLOWORA publishing system?
+- What is the FLOZERA publishing system?
 - How does automatic publishing work?
 - Can it generate titles and hashtags?
 - Which platforms can be connected?
@@ -298,19 +298,19 @@ Suggested questions:
 - What is an AI customer agent?
 - Can you organize business data from Google Maps?
 - How can I get a demo?
-- How can I contact FLOWORA?
+- How can I contact FLOZERA?
 
 Assistant knowledge
 
 Prepare concise, accurate answers based on the following approved business information:
 
-FLOWORA is a Moroccan software and automation studio that builds business automation systems, intelligent customer agents, content publishing workflows, lead organization systems, and custom integrations.
+FLOZERA is a Moroccan software and automation studio that builds business automation systems, intelligent customer agents, content publishing workflows, lead organization systems, and custom integrations.
 
 Its main service helps organize automated content publishing. Depending on the configured integrations, a client can supply videos, schedule content, generate titles, descriptions, and hashtags, and distribute content to connected social platforms, including Instagram, Facebook, TikTok, and YouTube.
 
 Actual platform capabilities depend on supported integrations, account permissions, API access, and configuration.
 
-FLOWORA also offers AI customer support, WhatsApp automation, business prospecting and data organization, and custom business automation.
+FLOZERA also offers AI customer support, WhatsApp automation, business prospecting and data organization, and custom business automation.
 
 Ongoing monitoring and maintenance are provided according to the agreed service package.
 
@@ -318,15 +318,15 @@ Contact:
 Phone/WhatsApp: +212 681-569749
 Email: softatlas38@gmail.com
 WhatsApp URL: https://wa.me/212681569749
-Instgrame:FLOWORA — Premium Website Redesign & Interactive Product Experience
+Instgrame:FLOZERA — Premium Website Redesign & Interactive Product Experience
 
-Act as a senior product designer, creative director, and full-stack engineer from a world-class SaaS company. Transform the existing FLOWORA website into a polished, premium, fully responsive, interactive automation business website.
+Act as a senior product designer, creative director, and full-stack engineer from a world-class SaaS company. Transform the existing FLOZERA website into a polished, premium, fully responsive, interactive automation business website.
 
 Important: Implement the complete experience in one focused pass. Inspect the existing project first, reuse its current stack and working components, preserve useful functionality, and make the changes directly. Avoid unnecessary rewrites, redundant dependencies, excessive abstractions, and repeated design iterations. Prioritize the highest-quality result with the least implementation overhead.
 
 1. PRODUCT IDENTITY
 
-Brand: FLOWORA
+Brand: FLOZERA
 Business: Moroccan software and business automation studio.
 Primary product: An automated content publishing system.
 Additional services:
@@ -341,7 +341,7 @@ The content publishing system must receive the strongest visual emphasis. Other 
 
 Language: English for the main website, with a professional, concise international SaaS tone. Keep all text easy to localize later.
 
-Never display the name of any underlying workflow-engine product. Describe the technology using terms such as “FLOWORA System,” “Automation System,” “AI Agent,” and “Automated Workflow.” Do not expose internal workflow architecture, credentials, API endpoints, private implementation details, or proprietary operational steps.
+Never display the name of any underlying workflow-engine product. Describe the technology using terms such as “FLOZERA System,” “Automation System,” “AI Agent,” and “Automated Workflow.” Do not expose internal workflow architecture, credentials, API endpoints, private implementation details, or proprietary operational steps.
 
 2. VISUAL ART DIRECTION
 
@@ -367,7 +367,7 @@ Ensure perfect presentation on mobile first, including small Android screens, th
 
 3. NAVIGATION
 
-Create a polished, sticky navigation bar with the FLOWORA wordmark and a minimal custom symbol.
+Create a polished, sticky navigation bar with the FLOZERA wordmark and a minimal custom symbol.
 
 Navigation:
 
@@ -379,7 +379,7 @@ Navigation:
 - Contact
 
 Primary CTA: “See Live Demo”
-Secondary CTA: “Talk to FLOWORA”
+Secondary CTA: “Talk to FLOZERA”
 
 On mobile, use a functional accessible menu. Every navigation item must lead to the correct section or page. Smooth scrolling is welcome, but links must remain usable without animation.
 
@@ -394,7 +394,7 @@ Headline:
 “Create Once. Publish Everywhere.”
 
 Supporting text:
-“FLOWORA turns repetitive content publishing into an automated system. Prepare your video, schedule your content, and let the system handle the configured publishing process across your connected social platforms.”
+“FLOZERA turns repetitive content publishing into an automated system. Prepare your video, schedule your content, and let the system handle the configured publishing process across your connected social platforms.”
 
 Primary CTA: “Explore the Live Demo”
 Secondary CTA: “Discuss Your Business”
@@ -423,7 +423,7 @@ Section heading:
 “See Your Content Move From Upload to Publishing.”
 
 Supporting text:
-“Explore a simulated publishing workflow and experience how FLOWORA organizes the process.”
+“Explore a simulated publishing workflow and experience how FLOZERA organizes the process.”
 
 Build a polished interactive workspace containing:
 
@@ -523,7 +523,7 @@ Headline:
 “Automation That Doesn’t Get Left Alone.”
 
 Description:
-“FLOWORA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended.”
+“FLOZERA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended.”
 
 Show three concise features:
 
@@ -580,22 +580,22 @@ Respect provider terms, rate limits, privacy requirements, and applicable data-p
 
 Custom Business Automation
 
-“If your team repeats the same task every day, FLOWORA can help design a system around your existing tools and business process.”
+“If your team repeats the same task every day, FLOZERA can help design a system around your existing tools and business process.”
 
 Show a minimal workflow visualization linking a form, AI processing, a spreadsheet, and a notification.
 
 Each service card must have a working “Explore Service” or contact CTA.
 
-9. BUILT-IN FLOWORA AI ASSISTANT
+9. BUILT-IN FLOZERA AI ASSISTANT
 
 Create a floating, accessible assistant button fixed at the bottom-right of the screen. It should look like a premium support widget, not a generic chatbot bubble.
 
 Button label or tooltip:
-“Ask FLOWORA”
+“Ask FLOZERA”
 
 On click, open a polished chat panel with:
 
-- FLOWORA branding.
+- FLOZERA branding.
 - Welcome message.
 - Online indicator labelled “Demo Assistant.”
 - Close and minimize controls.
@@ -608,7 +608,7 @@ On click, open a polished chat panel with:
 
 Suggested questions:
 
-- What is the FLOWORA publishing system?
+- What is the FLOZERA publishing system?
 - How does automatic publishing work?
 - Can it generate titles and hashtags?
 - Which platforms can be connected?
@@ -616,19 +616,19 @@ Suggested questions:
 - What is an AI customer agent?
 - Can you organize business data from Google Maps?
 - How can I get a demo?
-- How can I contact FLOWORA?
+- How can I contact FLOZERA?
 
 Assistant knowledge
 
 Prepare concise, accurate answers based on the following approved business information:
 
-FLOWORA is a Moroccan software and automation studio that builds business automation systems, intelligent customer agents, content publishing workflows, lead organization systems, and custom integrations.
+FLOZERA is a Moroccan software and automation studio that builds business automation systems, intelligent customer agents, content publishing workflows, lead organization systems, and custom integrations.
 
 Its main service helps organize automated content publishing. Depending on the configured integrations, a client can supply videos, schedule content, generate titles, descriptions, and hashtags, and distribute content to connected social platforms, including Instagram, Facebook, TikTok, and YouTube.
 
 Actual platform capabilities depend on supported integrations, account permissions, API access, and configuration.
 
-FLOWORA also offers AI customer support, WhatsApp automation, business prospecting and data organization, and custom business automation.
+FLOZERA also offers AI customer support, WhatsApp automation, business prospecting and data organization, and custom business automation.
 
 Ongoing monitoring and maintenance are provided according to the agreed service package.
 
@@ -641,7 +641,7 @@ The assistant must answer in the language used by the visitor where reasonably s
 
 Implement a lightweight local FAQ/intention-matching assistant for the first version. Use curated knowledge and reasonable fallback responses. Do not require an external AI API or expose any API key.
 
-If the visitor asks for pricing, never invent a price. Explain that pricing depends on the requirements and invite them to contact FLOWORA.
+If the visitor asks for pricing, never invent a price. Explain that pricing depends on the requirements and invite them to contact FLOZERA.
 
 If the visitor asks whether something is supported, distinguish existing capabilities from features that require configuration.
 
@@ -654,7 +654,7 @@ The assistant must answer in the language used by the visitor where reasonably s
 
 Implement a lightweight local FAQ/intention-matching assistant for the first version. Use curated knowledge and reasonable fallback responses. Do not require an external AI API or expose any API key.
 
-If the visitor asks for pricing, never invent a price. Explain that pricing depends on the requirements and invite them to contact FLOWORA.
+If the visitor asks for pricing, never invent a price. Explain that pricing depends on the requirements and invite them to contact FLOZERA.
 
 If the visitor asks whether something is supported, distinguish existing capabilities from features that require configuration.
 

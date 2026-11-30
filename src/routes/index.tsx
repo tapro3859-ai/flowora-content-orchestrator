@@ -5,14 +5,15 @@ import { Monitoring } from "@/components/site/Monitoring";
 import { PublishingDemo } from "@/components/site/PublishingDemo";
 import { CtaBand } from "@/components/site/Section";
 import { Services } from "@/components/site/Services";
+import { Showcase } from "@/components/site/Showcase";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FLOWORA — Create Once. Publish Everywhere." },
-      { name: "description", content: "Automated content publishing for Instagram, Facebook, TikTok and YouTube. Prepare, schedule and let the FLOWORA System handle the configured publishing workflow." },
-      { property: "og:title", content: "FLOWORA — Create Once. Publish Everywhere." },
-      { property: "og:description", content: "Automated content publishing for Instagram, Facebook, TikTok and YouTube. Prepare, schedule and let the FLOWORA System handle the configured publishing workflow." },
+      { title: "FLOZERA — AI & Automation | Smarter Solutions. Greater Possibilities." },
+      { name: "description", content: "Automated content publishing for Instagram, Facebook, TikTok and YouTube. Prepare, schedule and let the FLOZERA System handle the configured publishing workflow." },
+      { property: "og:title", content: "FLOZERA — AI & Automation | Smarter Solutions. Greater Possibilities." },
+      { property: "og:description", content: "Automated content publishing for Instagram, Facebook, TikTok and YouTube. Prepare, schedule and let the FLOZERA System handle the configured publishing workflow." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,6 +29,7 @@ function Index() {
       <HowItWorks />
       <Monitoring />
       <Services />
+      <Showcase />
       <CtaBand />
     </>
   );

@@ -22,10 +22,10 @@ export const Route = createFileRoute("/contact")({
     typeof search["service"] === "string" && SERVICES.some((s) => s.id === search["service"]) ? { service: search["service"] } : {},
   head: () => ({
     meta: [
-      { title: "Contact FLOWORA — Talk About Your Automation" },
-      { name: "description", content: "Reach FLOWORA on WhatsApp, by phone or email to discuss content publishing automation, AI agents or custom workflows for your business." },
-      { property: "og:title", content: "Contact FLOWORA — Talk About Your Automation" },
-      { property: "og:description", content: "Reach FLOWORA on WhatsApp, by phone or email to discuss content publishing automation, AI agents or custom workflows for your business." },
+      { title: "Contact FLOZERA — Talk About Your Automation" },
+      { name: "description", content: "Reach FLOZERA on WhatsApp, by phone or email to discuss content publishing automation, AI agents or custom workflows for your business." },
+      { property: "og:title", content: "Contact FLOZERA — Talk About Your Automation" },
+      { property: "og:description", content: "Reach FLOZERA on WhatsApp, by phone or email to discuss content publishing automation, AI agents or custom workflows for your business." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -38,20 +38,20 @@ function ContactPage() {
   const [form, setForm] = useState({ name: "", company: "", service: service ?? "publishing", message: "" });
   const label = SERVICES.find((s) => s.id === form.service)?.label ?? "";
   const composed = [
-    "Hello FLOWORA,",
+    "Hello FLOZERA,",
     form.name.trim() && `My name is ${form.name.trim()}${form.company.trim() ? ` from ${form.company.trim()}` : ""}.`,
     `I'm interested in: ${label}.`,
     form.message.trim(),
   ]
     .filter(Boolean)
     .join("\n");
-  const mailto = `${CONTACT.emailHref}?subject=${encodeURIComponent(`FLOWORA inquiry — ${label}`)}&body=${encodeURIComponent(composed)}`;
+  const mailto = `${CONTACT.emailHref}?subject=${encodeURIComponent(`FLOZERA inquiry — ${label}`)}&body=${encodeURIComponent(composed)}`;
 
   return (
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Talk to FLOWORA."
+        title="Talk to FLOZERA."
         description="Tell us how your team works today. We'll review what can be automated, which integrations are needed, and how maintenance would work."
       />
       <section className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
@@ -59,7 +59,7 @@ function ContactPage() {
           <ContactCard icon={<MessageCircle className="size-5" />} title="WhatsApp" value={CONTACT.phoneDisplay} href={CONTACT.whatsapp} external />
           <ContactCard icon={<Phone className="size-5" />} title="Phone" value={CONTACT.phoneDisplay} href={CONTACT.phoneHref} />
           <ContactCard icon={<Mail className="size-5" />} title="Email" value={CONTACT.email} href={CONTACT.emailHref} />
-          <p className="mt-2 text-sm text-muted-foreground">Pricing depends on your requirements. FLOWORA prepares a proposal after understanding your workflow.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Pricing depends on your requirements. FLOZERA prepares a proposal after understanding your workflow.</p>
         </div>
 
         <form

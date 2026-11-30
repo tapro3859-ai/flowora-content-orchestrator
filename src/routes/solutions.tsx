@@ -8,10 +8,10 @@ import { Services } from "@/components/site/Services";
 export const Route = createFileRoute("/solutions")({
   head: () => ({
     meta: [
-      { title: "Solutions — FLOWORA Automation Systems" },
-      { name: "description", content: "Content publishing automation, AI customer agents, WhatsApp automation, business prospecting and custom workflows from FLOWORA." },
-      { property: "og:title", content: "Solutions — FLOWORA Automation Systems" },
-      { property: "og:description", content: "Content publishing automation, AI customer agents, WhatsApp automation, business prospecting and custom workflows from FLOWORA." },
+      { title: "Solutions — FLOZERA Automation Systems" },
+      { name: "description", content: "Content publishing automation, AI customer agents, WhatsApp automation, business prospecting and custom workflows from FLOZERA." },
+      { property: "og:title", content: "Solutions — FLOZERA Automation Systems" },
+      { property: "og:description", content: "Content publishing automation, AI customer agents, WhatsApp automation, business prospecting and custom workflows from FLOZERA." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -25,7 +25,7 @@ function SolutionsPage() {
       <PageHeader
         eyebrow="Solutions"
         title="Automation systems built around how you work."
-        description="FLOWORA's main product automates content publishing. The same approach powers customer agents, WhatsApp flows, prospect organization and custom workflows."
+        description="FLOZERA's main product automates content publishing. The same approach powers customer agents, WhatsApp flows, prospect organization and custom workflows."
       />
       <section className="container-page pt-16 sm:pt-20">
         <div className="panel relative overflow-hidden rounded-3xl p-6 sm:p-10">
@@ -37,7 +37,7 @@ function SolutionsPage() {
                 <Send className="size-7 shrink-0 text-primary" /> Content Publishing Automation
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Prepare a video once. The FLOWORA System prepares titles, descriptions and hashtags and runs the configured
+                Prepare a video once. The FLOZERA System prepares titles, descriptions and hashtags and runs the configured
                 publishing workflow for Instagram, Facebook, TikTok and YouTube — subject to supported integrations and account permissions.
               </p>
             </div>

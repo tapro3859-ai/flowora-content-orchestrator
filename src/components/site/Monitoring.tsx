@@ -25,7 +25,7 @@ export function Monitoring() {
           <SectionHeading
             eyebrow="Continuous monitoring & maintenance"
             title="Automation That Doesn't Get Left Alone."
-            description="FLOWORA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended."
+            description="FLOZERA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended."
           />
           <ul className="mt-10 space-y-5">
             {FEATURES.map(({ icon: Icon, title, text }) => (
@@ -42,7 +42,7 @@ export function Monitoring() {
           </ul>
           <p className="mt-8 flex gap-2 text-sm text-muted-foreground">
             <Info className="mt-0.5 size-4 shrink-0" />
-            Maintenance terms, response times, and coverage depend on the agreed service package. Third-party platform availability is outside FLOWORA's control.
+            Maintenance terms, response times, and coverage depend on the agreed service package. Third-party platform availability is outside FLOZERA's control.
           </p>
         </div>
 

@@ -46,7 +46,7 @@ export function buildTimeline(selected: PlatformId[], speed = 1): SimEvent[] {
     {
       at: s(1350),
       progress: 22,
-      log: "FLOWORA System is preparing the content package",
+      log: "FLOZERA System is preparing the content package",
       source: "done",
       processing: "active",
       prep: [["title", "preparing"]],

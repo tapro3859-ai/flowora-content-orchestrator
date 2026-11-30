@@ -40,7 +40,7 @@ export interface AssistantReply {
 }
 
 export const SUGGESTED_QUESTIONS = [
-  "What is the FLOWORA publishing system?",
+  "What is the FLOZERA publishing system?",
   "How does automatic publishing work?",
   "Can it generate titles and hashtags?",
   "Which platforms can be connected?",
@@ -48,13 +48,13 @@ export const SUGGESTED_QUESTIONS = [
   "What is an AI customer agent?",
   "Can you organize business data from Google Maps?",
   "How can I get a demo?",
-  "How can I contact FLOWORA?",
+  "How can I contact FLOZERA?",
 ];
 
 export const WELCOME: Record<AssistantLang, string> = {
-  en: "Hi, I'm the FLOWORA demo assistant. Ask me about the publishing system, AI agents, WhatsApp automation, prospecting, or maintenance. I answer from approved company information.",
-  fr: "Bonjour, je suis l'assistant de démonstration FLOWORA. Posez-moi vos questions sur le système de publication, les agents IA, WhatsApp, la prospection ou la maintenance.",
-  ar: "مرحبا، أنا المساعد التجريبي ديال FLOWORA. سولني على نظام النشر، الوكلاء الذكيين، أتمتة واتساب، البحث على الزبناء ولا الصيانة.",
+  en: "Hi, I'm the FLOZERA demo assistant. Ask me about the publishing system, AI agents, WhatsApp automation, prospecting, or maintenance. I answer from approved company information.",
+  fr: "Bonjour, je suis l'assistant de démonstration FLOZERA. Posez-moi vos questions sur le système de publication, les agents IA, WhatsApp, la prospection ou la maintenance.",
+  ar: "مرحبا، أنا المساعد التجريبي ديال FLOZERA. سولني على نظام النشر، الوكلاء الذكيين، أتمتة واتساب، البحث على الزبناء ولا الصيانة.",
 };
 
 /** Ordered by priority: earlier wins on equal score. */
@@ -120,7 +120,7 @@ const INTENTS: { id: IntentId; keywords: string[]; generic?: string[] }[] = [
   },
   {
     id: "about",
-    keywords: ["who are you", "about flowora", "about you", "company", "studio", "morocco", "moroccan", "qui etes", "maroc", "شكون", "المغرب", "مغربي"],
+    keywords: ["who are you", "about flozera", "about you", "company", "studio", "morocco", "moroccan", "qui etes", "maroc", "شكون", "المغرب", "مغربي"],
   },
   { id: "thanks", keywords: ["thanks", "thank you", "merci", "shukran", "choukran", "baraka", "شكرا", "بارك الله"] },
   { id: "greeting", keywords: ["hello", "hi", "hey", "bonjour", "bonsoir", "salut", "salam", "slm", "السلام", "سلام", "مرحبا", "labas"] },
@@ -184,9 +184,9 @@ export function detectIntent(input: string): IntentId {
 
 const ANSWERS: Record<Exclude<IntentId, never>, Record<AssistantLang, string>> = {
   publishing_what: {
-    en: "The FLOWORA publishing system is an automated workflow for content. You prepare a video and set the schedule; the system prepares titles, descriptions and hashtags, then handles the configured publishing process to your connected platforms. Exact capabilities depend on your integrations and account permissions.",
-    fr: "Le système de publication FLOWORA est un workflow automatisé pour vos contenus. Vous préparez la vidéo et le planning ; le système prépare titres, descriptions et hashtags, puis gère le processus de publication configuré vers vos plateformes connectées. Les capacités exactes dépendent des intégrations et des autorisations de vos comptes.",
-    ar: "نظام النشر ديال FLOWORA هو سيستيم أوتوماتيكي للمحتوى. كتوجد الفيديو وكتحدد الوقت، والسيستيم كيوجد العنوان، الوصف والهاشتاغات، ومن بعد كيتكلف بعملية النشر المضبوطة للمنصات المربوطة. الإمكانيات بالضبط كتعتمد على الربط والصلاحيات ديال الحسابات ديالك.",
+    en: "The FLOZERA publishing system is an automated workflow for content. You prepare a video and set the schedule; the system prepares titles, descriptions and hashtags, then handles the configured publishing process to your connected platforms. Exact capabilities depend on your integrations and account permissions.",
+    fr: "Le système de publication FLOZERA est un workflow automatisé pour vos contenus. Vous préparez la vidéo et le planning ; le système prépare titres, descriptions et hashtags, puis gère le processus de publication configuré vers vos plateformes connectées. Les capacités exactes dépendent des intégrations et des autorisations de vos comptes.",
+    ar: "نظام النشر ديال FLOZERA هو سيستيم أوتوماتيكي للمحتوى. كتوجد الفيديو وكتحدد الوقت، والسيستيم كيوجد العنوان، الوصف والهاشتاغات، ومن بعد كيتكلف بعملية النشر المضبوطة للمنصات المربوطة. الإمكانيات بالضبط كتعتمد على الربط والصلاحيات ديال الحسابات ديالك.",
   },
   publishing_how: {
     en: "In four steps: 1) add your video files, 2) set the publishing time and destinations, 3) the system prepares platform-appropriate titles, descriptions and hashtags, 4) it runs the configured publishing workflow and tracks its status. You can try a simulated run in the demo on this site.",
@@ -199,19 +199,19 @@ const ANSWERS: Record<Exclude<IntentId, never>, Record<AssistantLang, string>> =
     ar: "إيه. العناوين، الوصف والهاشتاغات يقدرو يتوجدو ف السيستيم المضبوط، على حساب كل منصة ولغة، ومع إمكانية المراجعة قبل النشر. الديمو ف الموقع كيبين غير أمثلة.",
   },
   platforms: {
-    en: "The system is designed for Instagram, Facebook, TikTok and YouTube. What can actually be connected depends on supported integrations, your account types and permissions, and each platform's API access. FLOWORA confirms this during setup.",
-    fr: "Le système est conçu pour Instagram, Facebook, TikTok et YouTube. Ce qui peut réellement être connecté dépend des intégrations prises en charge, du type et des autorisations de vos comptes, et de l'accès API de chaque plateforme. FLOWORA le confirme lors de la configuration.",
-    ar: "السيستيم مصمم ل Instagram، Facebook، TikTok و YouTube. شنو يقدر يتربط فعلا كيعتمد على الربط المتوفر، نوع الحسابات والصلاحيات ديالها، والولوج للـ API ديال كل منصة. FLOWORA كتأكد هادشي ف الإعداد.",
+    en: "The system is designed for Instagram, Facebook, TikTok and YouTube. What can actually be connected depends on supported integrations, your account types and permissions, and each platform's API access. FLOZERA confirms this during setup.",
+    fr: "Le système est conçu pour Instagram, Facebook, TikTok et YouTube. Ce qui peut réellement être connecté dépend des intégrations prises en charge, du type et des autorisations de vos comptes, et de l'accès API de chaque plateforme. FLOZERA le confirme lors de la configuration.",
+    ar: "السيستيم مصمم ل Instagram، Facebook، TikTok و YouTube. شنو يقدر يتربط فعلا كيعتمد على الربط المتوفر، نوع الحسابات والصلاحيات ديالها، والولوج للـ API ديال كل منصة. FLOZERA كتأكد هادشي ف الإعداد.",
   },
   other_platform: {
-    en: "That platform isn't part of the standard setup shown here. It may be possible depending on available integrations and API access — FLOWORA would need to review it before confirming.",
-    fr: "Cette plateforme ne fait pas partie de la configuration standard présentée ici. Cela peut être possible selon les intégrations et l'accès API disponibles — FLOWORA doit l'étudier avant de confirmer.",
-    ar: "هاد المنصة ماشي من الإعداد العادي اللي هنا. يقدر يكون ممكن على حساب الربط والـ API المتوفرين — خاص FLOWORA تشوفها قبل ما تأكد.",
+    en: "That platform isn't part of the standard setup shown here. It may be possible depending on available integrations and API access — FLOZERA would need to review it before confirming.",
+    fr: "Cette plateforme ne fait pas partie de la configuration standard présentée ici. Cela peut être possible selon les intégrations et l'accès API disponibles — FLOZERA doit l'étudier avant de confirmer.",
+    ar: "هاد المنصة ماشي من الإعداد العادي اللي هنا. يقدر يكون ممكن على حساب الربط والـ API المتوفرين — خاص FLOZERA تشوفها قبل ما تأكد.",
   },
   maintenance: {
-    en: "Yes. FLOWORA provides ongoing monitoring and maintenance during the agreed service period: watching the system, maintaining integrations, troubleshooting and improvements. Coverage and response times depend on your service package.",
-    fr: "Oui. FLOWORA assure le suivi et la maintenance pendant la période de service convenue : surveillance, maintenance des intégrations, dépannage et améliorations. La couverture et les délais dépendent de votre formule.",
-    ar: "إيه. FLOWORA كتوفر المراقبة والصيانة طول المدة المتفق عليها: تتبع السيستيم، صيانة الربط، حل المشاكل والتحسينات. التغطية ووقت الاستجابة كيعتمدو على الباقة اللي اخترتي.",
+    en: "Yes. FLOZERA provides ongoing monitoring and maintenance during the agreed service period: watching the system, maintaining integrations, troubleshooting and improvements. Coverage and response times depend on your service package.",
+    fr: "Oui. FLOZERA assure le suivi et la maintenance pendant la période de service convenue : surveillance, maintenance des intégrations, dépannage et améliorations. La couverture et les délais dépendent de votre formule.",
+    ar: "إيه. FLOZERA كتوفر المراقبة والصيانة طول المدة المتفق عليها: تتبع السيستيم، صيانة الربط، حل المشاكل والتحسينات. التغطية ووقت الاستجابة كيعتمدو على الباقة اللي اخترتي.",
   },
   ai_agent: {
     en: "An AI customer agent answers customer questions using your approved business information, helps qualify leads, and hands complex requests to your team. It's configured around your content and channels.",
@@ -224,59 +224,59 @@ const ANSWERS: Record<Exclude<IntentId, never>, Record<AssistantLang, string>> =
     ar: "أتمتة واتساب كتنظم الطلبات، كتجمع تفاصيل الكوموند، كتصيفط أجوبة مضبوطة وكتنبه الفريق ملي يكون خاص شي واحد. التوفر كيعتمد على الربط والصلاحيات ديال حساب WhatsApp Business.",
   },
   maps: {
-    en: "Yes — FLOWORA can help organize publicly available business information into a structured prospect list through an authorized data source, respecting provider terms and data-protection rules. The prospecting tool on the Solutions page uses sample data, and I can't search live data from this chat.",
-    fr: "Oui — FLOWORA peut organiser des informations professionnelles publiques en liste de prospects via une source de données autorisée, dans le respect des conditions et de la protection des données. L'outil de la page Solutions utilise des données d'exemple, et je ne peux pas rechercher de données en direct.",
-    ar: "إيه — FLOWORA تقدر تنظم المعلومات العمومية ديال الشركات ف لائحة زبناء محتملين عبر مصدر مرخص، مع احترام الشروط وحماية المعطيات. الأداة ف صفحة Solutions كتخدم بمعطيات تجريبية، وأنا ما نقدرش نقلب ف معطيات حية من هنا.",
+    en: "Yes — FLOZERA can help organize publicly available business information into a structured prospect list through an authorized data source, respecting provider terms and data-protection rules. The prospecting tool on the Solutions page uses sample data, and I can't search live data from this chat.",
+    fr: "Oui — FLOZERA peut organiser des informations professionnelles publiques en liste de prospects via une source de données autorisée, dans le respect des conditions et de la protection des données. L'outil de la page Solutions utilise des données d'exemple, et je ne peux pas rechercher de données en direct.",
+    ar: "إيه — FLOZERA تقدر تنظم المعلومات العمومية ديال الشركات ف لائحة زبناء محتملين عبر مصدر مرخص، مع احترام الشروط وحماية المعطيات. الأداة ف صفحة Solutions كتخدم بمعطيات تجريبية، وأنا ما نقدرش نقلب ف معطيات حية من هنا.",
   },
   website: {
-    en: "Yes, FLOWORA also builds websites and software when a project needs it, usually alongside an automation system.",
-    fr: "Oui, FLOWORA développe aussi des sites web et des logiciels lorsque le projet le nécessite, souvent avec un système d'automatisation.",
-    ar: "إيه، FLOWORA كتصاوب حتى المواقع والبرامج ملي يحتاجها المشروع، غالبا مع سيستيم ديال الأتمتة.",
+    en: "Yes, FLOZERA also builds websites and software when a project needs it, usually alongside an automation system.",
+    fr: "Oui, FLOZERA développe aussi des sites web et des logiciels lorsque le projet le nécessite, souvent avec un système d'automatisation.",
+    ar: "إيه، FLOZERA كتصاوب حتى المواقع والبرامج ملي يحتاجها المشروع، غالبا مع سيستيم ديال الأتمتة.",
   },
   custom: {
-    en: "If your team repeats the same task every day, FLOWORA can design an automated workflow around your existing tools — forms, spreadsheets, notifications and AI processing. Share your process and the team will review what's feasible.",
-    fr: "Si votre équipe répète les mêmes tâches chaque jour, FLOWORA peut concevoir un workflow automatisé autour de vos outils : formulaires, tableurs, notifications et traitement IA. Décrivez votre processus pour une étude.",
-    ar: "إلا كان الفريق ديالك كيعاود نفس الخدمة كل نهار، FLOWORA تقدر تصمم سيستيم أوتوماتيكي على حساب الأدوات اللي عندك: فورمولير، جداول، إشعارات ومعالجة بالذكاء الاصطناعي. شرح لينا الطريقة ديالك ونشوفو شنو ممكن.",
+    en: "If your team repeats the same task every day, FLOZERA can design an automated workflow around your existing tools — forms, spreadsheets, notifications and AI processing. Share your process and the team will review what's feasible.",
+    fr: "Si votre équipe répète les mêmes tâches chaque jour, FLOZERA peut concevoir un workflow automatisé autour de vos outils : formulaires, tableurs, notifications et traitement IA. Décrivez votre processus pour une étude.",
+    ar: "إلا كان الفريق ديالك كيعاود نفس الخدمة كل نهار، FLOZERA تقدر تصمم سيستيم أوتوماتيكي على حساب الأدوات اللي عندك: فورمولير، جداول، إشعارات ومعالجة بالذكاء الاصطناعي. شرح لينا الطريقة ديالك ونشوفو شنو ممكن.",
   },
   about: {
-    en: "FLOWORA is a Moroccan software and automation studio. We build content publishing workflows, AI customer agents, WhatsApp automation, lead organization systems and custom integrations — configured around each business and maintained over time.",
-    fr: "FLOWORA est un studio marocain de logiciels et d'automatisation. Nous concevons des workflows de publication, des agents client IA, l'automatisation WhatsApp, l'organisation de prospects et des intégrations sur mesure.",
-    ar: "FLOWORA ستوديو مغربي ديال البرمجيات والأتمتة. كنصاوبو أنظمة النشر، وكلاء ذكيين للزبناء، أتمتة واتساب، تنظيم الزبناء المحتملين وربط مخصص — على حساب كل شركة ومع الصيانة.",
+    en: "FLOZERA is a Moroccan software and automation studio. We build content publishing workflows, AI customer agents, WhatsApp automation, lead organization systems and custom integrations — configured around each business and maintained over time.",
+    fr: "FLOZERA est un studio marocain de logiciels et d'automatisation. Nous concevons des workflows de publication, des agents client IA, l'automatisation WhatsApp, l'organisation de prospects et des intégrations sur mesure.",
+    ar: "FLOZERA ستوديو مغربي ديال البرمجيات والأتمتة. كنصاوبو أنظمة النشر، وكلاء ذكيين للزبناء، أتمتة واتساب، تنظيم الزبناء المحتملين وربط مخصص — على حساب كل شركة ومع الصيانة.",
   },
   pricing: {
-    en: "Pricing depends on your requirements — platforms, volume, integrations and maintenance package — so I can't quote a price here. FLOWORA can prepare a proposal after a short conversation.",
-    fr: "Le prix dépend de vos besoins — plateformes, volume, intégrations et formule de maintenance — je ne peux donc pas donner de tarif ici. FLOWORA peut préparer une proposition après un court échange.",
-    ar: "الثمن كيعتمد على الحاجيات ديالك — المنصات، الكمية، الربط وباقة الصيانة — داكشي علاش ما نقدرش نعطيك ثمن هنا. FLOWORA تقدر توجد ليك عرض من بعد مكالمة قصيرة.",
+    en: "Pricing depends on your requirements — platforms, volume, integrations and maintenance package — so I can't quote a price here. FLOZERA can prepare a proposal after a short conversation.",
+    fr: "Le prix dépend de vos besoins — plateformes, volume, intégrations et formule de maintenance — je ne peux donc pas donner de tarif ici. FLOZERA peut préparer une proposition après un court échange.",
+    ar: "الثمن كيعتمد على الحاجيات ديالك — المنصات، الكمية، الربط وباقة الصيانة — داكشي علاش ما نقدرش نعطيك ثمن هنا. FLOZERA تقدر توجد ليك عرض من بعد مكالمة قصيرة.",
   },
   demo: {
-    en: "You can try the simulated publishing demo on this site right now. For a personal demo tailored to your business, message FLOWORA on WhatsApp.",
-    fr: "Vous pouvez tester dès maintenant la démo de publication simulée sur ce site. Pour une démo personnalisée, écrivez à FLOWORA sur WhatsApp.",
-    ar: "تقدر تجرب دابا الديمو ديال النشر (محاكاة) ف هاد الموقع. وإلا بغيتي ديمو خاص بالشركة ديالك، صيفط لـ FLOWORA ف واتساب.",
+    en: "You can try the simulated publishing demo on this site right now. For a personal demo tailored to your business, message FLOZERA on WhatsApp.",
+    fr: "Vous pouvez tester dès maintenant la démo de publication simulée sur ce site. Pour une démo personnalisée, écrivez à FLOZERA sur WhatsApp.",
+    ar: "تقدر تجرب دابا الديمو ديال النشر (محاكاة) ف هاد الموقع. وإلا بغيتي ديمو خاص بالشركة ديالك، صيفط لـ FLOZERA ف واتساب.",
   },
   contact: {
-    en: `You can reach FLOWORA by WhatsApp or phone at ${CONTACT.phoneDisplay}, or by email at ${CONTACT.email}.`,
-    fr: `Vous pouvez joindre FLOWORA par WhatsApp ou téléphone au ${CONTACT.phoneDisplay}, ou par e-mail à ${CONTACT.email}.`,
-    ar: `تقدر تتواصل مع FLOWORA ف واتساب ولا التيليفون: ${CONTACT.phoneDisplay}، ولا بالإيميل: ${CONTACT.email}.`,
+    en: `You can reach FLOZERA by WhatsApp or phone at ${CONTACT.phoneDisplay}, or by email at ${CONTACT.email}.`,
+    fr: `Vous pouvez joindre FLOZERA par WhatsApp ou téléphone au ${CONTACT.phoneDisplay}, ou par e-mail à ${CONTACT.email}.`,
+    ar: `تقدر تتواصل مع FLOZERA ف واتساب ولا التيليفون: ${CONTACT.phoneDisplay}، ولا بالإيميل: ${CONTACT.email}.`,
   },
   human: {
-    en: "I'm a demo assistant, so I can't transfer you to a person or contact the team for you. You can reach FLOWORA directly on WhatsApp or by email.",
-    fr: "Je suis un assistant de démonstration : je ne peux pas vous transférer à une personne ni contacter l'équipe pour vous. Vous pouvez joindre FLOWORA directement sur WhatsApp ou par e-mail.",
-    ar: "أنا مساعد تجريبي، ما نقدرش نحولك لشي شخص ولا نتواصل مع الفريق بلاصتك. تقدر تتواصل مع FLOWORA مباشرة ف واتساب ولا بالإيميل.",
+    en: "I'm a demo assistant, so I can't transfer you to a person or contact the team for you. You can reach FLOZERA directly on WhatsApp or by email.",
+    fr: "Je suis un assistant de démonstration : je ne peux pas vous transférer à une personne ni contacter l'équipe pour vous. Vous pouvez joindre FLOZERA directement sur WhatsApp ou par e-mail.",
+    ar: "أنا مساعد تجريبي، ما نقدرش نحولك لشي شخص ولا نتواصل مع الفريق بلاصتك. تقدر تتواصل مع FLOZERA مباشرة ف واتساب ولا بالإيميل.",
   },
   greeting: {
-    en: "Hello! I can answer questions about FLOWORA's publishing system, AI agents, WhatsApp automation, prospecting and maintenance. What would you like to know?",
-    fr: "Bonjour ! Je peux répondre à vos questions sur le système de publication FLOWORA, les agents IA, WhatsApp, la prospection et la maintenance. Que souhaitez-vous savoir ?",
+    en: "Hello! I can answer questions about FLOZERA's publishing system, AI agents, WhatsApp automation, prospecting and maintenance. What would you like to know?",
+    fr: "Bonjour ! Je peux répondre à vos questions sur le système de publication FLOZERA, les agents IA, WhatsApp, la prospection et la maintenance. Que souhaitez-vous savoir ?",
     ar: "السلام! نقدر نجاوبك على نظام النشر، الوكلاء الذكيين، واتساب، البحث على الزبناء والصيانة. شنو بغيتي تعرف؟",
   },
   thanks: {
-    en: "You're welcome. Anything else you'd like to know about FLOWORA?",
-    fr: "Avec plaisir. Souhaitez-vous savoir autre chose sur FLOWORA ?",
-    ar: "مرحبا. واش بغيتي تعرف شي حاجة أخرى على FLOWORA؟",
+    en: "You're welcome. Anything else you'd like to know about FLOZERA?",
+    fr: "Avec plaisir. Souhaitez-vous savoir autre chose sur FLOZERA ?",
+    ar: "مرحبا. واش بغيتي تعرف شي حاجة أخرى على FLOZERA؟",
   },
   fallback: {
-    en: "I don't have confirmed information on that. FLOWORA can answer it directly — reach the team on WhatsApp or by email.",
-    fr: "Je n'ai pas d'information confirmée à ce sujet. FLOWORA peut vous répondre directement sur WhatsApp ou par e-mail.",
-    ar: "ما عنديش معلومة مؤكدة على هادشي. FLOWORA تقدر تجاوبك مباشرة ف واتساب ولا بالإيميل.",
+    en: "I don't have confirmed information on that. FLOZERA can answer it directly — reach the team on WhatsApp or by email.",
+    fr: "Je n'ai pas d'information confirmée à ce sujet. FLOZERA peut vous répondre directement sur WhatsApp ou par e-mail.",
+    ar: "ما عنديش معلومة مؤكدة على هادشي. FLOZERA تقدر تجاوبك مباشرة ف واتساب ولا بالإيميل.",
   },
 };
 
@@ -290,9 +290,9 @@ const LINK_LABELS = {
 } as const;
 
 const DEMO_MESSAGE: Record<AssistantLang, string> = {
-  en: "Hello FLOWORA, I'd like to book a demo.",
-  fr: "Bonjour FLOWORA, je souhaite réserver une démo.",
-  ar: "السلام FLOWORA، بغيت نحجز ديمو.",
+  en: "Hello FLOZERA, I'd like to book a demo.",
+  fr: "Bonjour FLOZERA, je souhaite réserver une démo.",
+  ar: "السلام FLOZERA، بغيت نحجز ديمو.",
 };
 
 function linksFor(intent: IntentId, lang: AssistantLang): AssistantLink[] {
