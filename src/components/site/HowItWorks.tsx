@@ -10,20 +10,19 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-t border-border py-20 sm:py-28">
+    <section id="how-it-works" className="border-t border-border bg-surface py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading eyebrow="How the system works" title="Four steps from file to feed." description="A clear process your team can follow — the configuration and integrations are handled by FLOZERA." />
-        <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
-          <span className="absolute bottom-4 left-[19px] top-4 w-px bg-gradient-to-b from-primary/60 via-border-strong to-transparent md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto md:bg-gradient-to-r" aria-hidden="true" />
+        <SectionHeading index="02" eyebrow="How the system works" title="Four steps from file to feed." description="A clear process your team can follow — the configuration and integrations are handled by FLOZERA." />
+        <ol className="mt-14 grid grid-cols-[minmax(0,1fr)] border-t border-border-strong md:grid-cols-4">
           {STEPS.map(({ n, title, text, icon: Icon }) => (
-            <li key={n} className="relative flex gap-5 md:flex-col md:gap-0">
-              <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-border-strong bg-surface-raised text-primary shadow-inset">
-                <Icon className="size-4" />
-              </span>
-              <div className="md:mt-6">
-                <p className="font-mono text-xs text-muted-foreground">{n}</p>
-                <h3 className="mt-1 text-xl font-semibold tracking-tight">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            <li key={n} className="group relative grid grid-cols-[auto_minmax(0,1fr)] gap-5 border-b border-border py-8 md:block md:border-b-0 md:border-l md:px-6 md:py-10 md:first:border-l-0 md:first:pl-0">
+              <span className="absolute left-0 top-0 h-px w-0 bg-primary transition-all duration-700 group-hover:w-full" aria-hidden="true" />
+              <p className="text-display text-5xl text-muted-foreground/40 transition-colors group-hover:text-primary md:text-7xl">{n}</p>
+              <div className="md:mt-10">
+                <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+                  <Icon className="size-4 text-primary" /> {title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
             </li>
           ))}

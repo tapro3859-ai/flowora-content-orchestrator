@@ -22,7 +22,7 @@ export function Nav() {
     <header
       className={cn(
         "sticky top-0 z-40 border-b transition-colors duration-300",
-        scrolled ? "border-border bg-background/80 backdrop-blur-xl" : "border-transparent bg-transparent",
+        scrolled ? "border-border bg-background/85 backdrop-blur-xl" : "border-transparent bg-background/0",
       )}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4">
@@ -31,13 +31,13 @@ export function Nav() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link
                   to={item.to}
                   activeOptions={{ exact: true }}
-                  className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
+                  className="relative px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground hover:after:scale-x-100 data-[status=active]:text-foreground data-[status=active]:after:scale-x-100"
                 >
                   {item.label}
                 </Link>
@@ -72,14 +72,14 @@ export function Nav() {
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
               </div>
               <nav aria-label="Mobile" className="px-3 py-4">
-                <ul className="space-y-1">
+                <ul>
                   {NAV_ITEMS.map((item) => (
                     <li key={item.to}>
                       <SheetClose asChild>
                         <Link
                           to={item.to}
                           activeOptions={{ exact: true }}
-                          className="flex items-center justify-between rounded-xl px-3 py-3 text-base text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-foreground"
+                          className="flex items-center justify-between border-b border-border px-3 py-4 text-2xl font-semibold tracking-tight text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-foreground"
                         >
                           {item.label}
                           <ArrowRight className="size-4 opacity-40" />

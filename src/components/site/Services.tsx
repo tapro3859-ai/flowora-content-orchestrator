@@ -6,17 +6,21 @@ import { openAssistant } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./Section";
 
-function ServiceCard({ icon, title, text, visual, note, actions }: { icon: ReactNode; title: string; text: string; visual: ReactNode; note?: string; actions: ReactNode }) {
+function ServiceCard({ n, icon, title, text, visual, note, actions }: { n: string; icon: ReactNode; title: string; text: string; visual: ReactNode; note?: string; actions: ReactNode }) {
   return (
-    <article className="panel flex flex-col rounded-3xl p-5 sm:p-6">
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl border border-border bg-surface-raised text-primary">{icon}</span>
-        <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
+    <article className="group grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-border py-12 transition-colors first:border-t-0 sm:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
+      <div className="flex min-w-0 flex-col">
+        <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+          <span className="text-primary">{n}</span>
+          <span className="h-px w-8 bg-border-strong transition-all duration-500 group-hover:w-14 group-hover:bg-primary" aria-hidden="true" />
+          <span className="text-primary [&>svg]:size-4">{icon}</span>
+        </div>
+        <h3 className="text-display mt-6 text-3xl sm:text-[2.75rem]">{title}</h3>
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">{text}</p>
+        {note ? <p className="mt-4 max-w-lg border-l border-primary/50 pl-3 text-xs text-muted-foreground">{note}</p> : null}
+        <div className="mt-8 flex flex-wrap gap-2 lg:mt-auto lg:pt-8">{actions}</div>
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{text}</p>
-      <div className="inset-panel mt-5 rounded-2xl p-4">{visual}</div>
-      {note ? <p className="mt-3 text-xs text-muted-foreground">{note}</p> : null}
-      <div className="mt-auto flex flex-wrap gap-2 pt-6">{actions}</div>
+      <div className="inset-panel self-start rounded-lg p-4 sm:p-6">{visual}</div>
     </article>
   );
 }
@@ -32,7 +36,7 @@ function Bubble({ from, children }: { from: "customer" | "agent"; children: Reac
 function FlowNode({ icon, label }: { icon: ReactNode; label: string }) {
   return (
     <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-      <span className="grid size-10 place-items-center rounded-xl border border-border-strong bg-card text-primary">{icon}</span>
+      <span className="grid size-10 place-items-center rounded-md border border-border-strong bg-card text-primary">{icon}</span>
       <span className="text-[11px] leading-tight text-muted-foreground">{label}</span>
     </div>
   );
@@ -43,12 +47,14 @@ export function Services() {
     <section id="solutions" className="border-t border-border py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
+          index="05"
           eyebrow="Additional solutions"
           title="More systems, built the same way."
           description="Alongside content publishing, FLOZERA builds focused automation for customer conversations, prospecting, and daily operations."
         />
-        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
+        <div className="mt-10 border-t border-border-strong">
           <ServiceCard
+            n="01"
             icon={<Bot className="size-5" />}
             title="AI Customer Agent"
             text="An intelligent assistant that answers customer questions using approved business information, helps qualify leads, and hands complex requests to a human when necessary."
@@ -75,6 +81,7 @@ export function Services() {
             }
           />
           <ServiceCard
+            n="02"
             icon={<MessageCircle className="size-5" />}
             title="WhatsApp Automation"
             text="Organize customer inquiries, collect order details, provide configured answers, and notify your team when human attention is needed."
@@ -107,6 +114,7 @@ export function Services() {
             }
           />
           <ServiceCard
+            n="03"
             icon={<MapPinned className="size-5" />}
             title="Business Prospecting With Google Maps"
             text="Find relevant businesses and organize public business information into a clean, structured prospect list — through authorized data sources."
@@ -142,6 +150,7 @@ export function Services() {
             }
           />
           <ServiceCard
+            n="04"
             icon={<Workflow className="size-5" />}
             title="Custom Business Automation"
             text="If your team repeats the same task every day, FLOZERA can help design a system around your existing tools and business process."

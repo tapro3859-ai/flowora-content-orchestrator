@@ -14,11 +14,11 @@ export function Faq() {
   return (
     <section className="border-t border-border py-20 sm:py-28">
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading eyebrow="FAQ" title="Questions, answered plainly." description="Still unsure? Ask us directly on WhatsApp or by email." />
-        <Accordion type="single" collapsible className="panel rounded-3xl px-5 sm:px-8">
+        <SectionHeading index="08" eyebrow="FAQ" title="Questions, answered plainly." description="Still unsure? Ask us directly on WhatsApp or by email." />
+        <Accordion type="single" collapsible className="border-t border-border-strong">
           {FAQS.map((f, i) => (
             <AccordionItem key={f.q} value={`faq-${i}`} className="border-border last:border-b-0">
-              <AccordionTrigger className="py-5 text-left text-base font-medium hover:no-underline">{f.q}</AccordionTrigger>
+              <AccordionTrigger className="py-6 text-left text-lg font-medium tracking-tight sm:text-xl hover:no-underline">{f.q}</AccordionTrigger>
               <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
             </AccordionItem>
           ))}

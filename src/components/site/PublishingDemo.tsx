@@ -170,6 +170,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
       <div className="container-page">
         {showHeading ? (
           <SectionHeading
+            index="01"
             eyebrow="Primary system · Interactive demo"
             title="See Your Content Move From Upload to Publishing."
             description="Explore a simulated publishing workflow and experience how FLOZERA organizes the process."

@@ -23,6 +23,7 @@ export function Monitoring() {
       <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
         <div>
           <SectionHeading
+            index="03"
             eyebrow="Continuous monitoring & maintenance"
             title="Automation That Doesn't Get Left Alone."
             description="FLOZERA provides ongoing system monitoring and maintenance throughout the agreed service period, helping identify issues, maintain integrations, and keep your automation operating as intended."

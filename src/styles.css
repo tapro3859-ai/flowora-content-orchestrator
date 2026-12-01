@@ -11,7 +11,7 @@
 /* FLOZERA design system — near-black charcoal, warm white type, emerald green accent (matches the FLOZERA logo). */
 
 @theme inline {
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
@@ -168,7 +168,7 @@
 
 :root {
   color-scheme: dark;
-  --radius: 0.875rem;
+  --radius: 0.5rem;
   --background: #080b0a;
   --foreground: #f2f5f3;
   --card: #101714;
@@ -246,21 +246,21 @@
 }
 
 @utility text-display {
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-weight: 700;
   text-wrap: balance;
 }
 
+/* Kept for compatibility: editorial headings are solid, not gradient. */
 @utility text-heading-gradient {
-  background: linear-gradient(
-    180deg,
-    var(--foreground) 30%,
-    color-mix(in oklab, var(--foreground) 62%, var(--background))
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--foreground);
+}
+
+@utility reveal {
+  animation: fade-up linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 40%;
 }
 
 @utility panel {
@@ -283,12 +283,12 @@
   background:
     radial-gradient(
       60% 50% at 70% 0%,
-      color-mix(in oklab, var(--primary) 14%, transparent),
+      color-mix(in oklab, var(--primary) 6%, transparent),
       transparent 70%
     ),
     radial-gradient(
       40% 40% at 10% 20%,
-      color-mix(in oklab, var(--primary-glow) 8%, transparent),
+      color-mix(in oklab, var(--primary-glow) 3%, transparent),
       transparent 70%
     );
 }
@@ -297,7 +297,7 @@
   background-image:
     linear-gradient(to right, var(--border) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-size: 96px 96px;
   mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 75%);
 }
 

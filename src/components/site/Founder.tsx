@@ -11,8 +11,7 @@ export function Founder() {
     <section className="border-t border-border py-20 sm:py-28">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="relative mx-auto w-full max-w-sm">
-          <div className="bg-atmosphere absolute -inset-8 opacity-70" aria-hidden="true" />
-          <div className="panel relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+                    <div className="panel relative aspect-[4/5] overflow-hidden rounded-lg">
             {FOUNDER_PHOTO ? (
               <img src={FOUNDER_PHOTO} alt={FOUNDER_NAME} className="size-full object-cover" />
             ) : (
@@ -23,15 +22,15 @@ export function Founder() {
                 </div>
               </div>
             )}
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-border bg-background/80 px-4 py-3 backdrop-blur-md">
+            <div className="absolute inset-x-4 bottom-4 rounded-md border border-border bg-background/85 px-4 py-3 backdrop-blur-md">
               <p className="text-sm font-medium">{FOUNDER_NAME}</p>
               <p className="text-xs text-muted-foreground">Morocco · AI &amp; Automation</p>
             </div>
           </div>
         </div>
         <div className="max-w-xl">
-          <p className="eyebrow">The founder</p>
-          <h2 className="text-display text-heading-gradient mt-4 text-[2rem] sm:text-5xl">A personal commitment behind every system.</h2>
+          <p className="eyebrow"><span className="text-muted-foreground">(07)</span>&nbsp;&nbsp;The founder</p>
+          <h2 className="text-display mt-5 text-[2.25rem] sm:text-6xl">A personal commitment behind every system.</h2>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
             FLOZERA started from a simple belief: businesses in Morocco and beyond deserve the same smart tools as the world's
             leading companies. Every project is scoped personally, built around how your team works, and looked after once it is live.

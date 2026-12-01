@@ -1,4 +1,4 @@
-import { Bot, MapPinned, Send } from "lucide-react";
+import { ArrowUpRight, Bot, MapPinned, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { SectionHeading } from "./Section";
 
@@ -13,21 +13,34 @@ export function Showcase() {
     <section className="border-t border-border py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
+          index="06"
           eyebrow="Showcase"
           title="What FLOZERA builds, in practice."
           description="Interactive demo concepts you can try on this site. They are simulations that show the experience clients receive — not client case studies."
         />
-        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-3">
-          {ITEMS.map(({ icon: Icon, title, text, to }) => (
-            <Link key={title} to={to} className="group flex flex-col bg-card p-6 transition-colors hover:bg-surface-raised sm:p-8">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Concept Demo</span>
-              <Icon className="mt-8 size-6 text-primary" />
-              <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-              <span className="mt-6 text-sm text-primary transition-transform group-hover:translate-x-1">Explore →</span>
-            </Link>
+        <ul className="mt-14 border-t border-border-strong">
+          {ITEMS.map(({ icon: Icon, title, text, to }, i) => (
+            <li key={title} className="border-b border-border">
+              <Link
+                to={to}
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 py-8 sm:py-10 md:grid-cols-[4rem_minmax(0,1.3fr)_minmax(0,1fr)_auto]"
+              >
+                <span className="hidden font-mono text-xs text-muted-foreground md:block">0{i + 1}</span>
+                <h3 className="text-display text-2xl transition-colors group-hover:text-primary sm:text-4xl">{title}</h3>
+                <span className="col-span-2 row-start-2 flex min-w-0 items-start gap-3 text-sm leading-relaxed text-muted-foreground md:col-span-1 md:row-start-auto">
+                  <Icon className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/70">Concept Demo</span>
+                    {text}
+                  </span>
+                </span>
+                <span className="col-start-2 row-start-1 grid size-11 place-items-center rounded-full border border-border-strong transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground md:col-start-auto md:row-start-auto">
+                  <ArrowUpRight className="size-4" />
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
