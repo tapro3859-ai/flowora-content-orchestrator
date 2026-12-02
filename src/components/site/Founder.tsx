@@ -1,9 +1,10 @@
+import founderPhoto from "@/assets/founder-portrait.jpg.asset.json";
 import { UserRound } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
 /** Founder introduction. Replace FOUNDER_PHOTO with the real photo URL and fill in the name. */
-const FOUNDER_PHOTO: string | null = null;
+const FOUNDER_PHOTO: string | null = founderPhoto.url;
 const FOUNDER_NAME = "Founder, FLOZERA";
 
 export function Founder() {
@@ -13,7 +14,7 @@ export function Founder() {
         <div className="relative mx-auto w-full max-w-sm">
                     <div className="panel relative aspect-[4/5] overflow-hidden rounded-lg">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt={FOUNDER_NAME} className="size-full object-cover" />
+              <img src={FOUNDER_PHOTO} alt={FOUNDER_NAME} className="size-full object-cover object-top" />
             ) : (
               <div className="grid size-full place-items-center bg-surface">
                 <div className="text-center text-muted-foreground">
