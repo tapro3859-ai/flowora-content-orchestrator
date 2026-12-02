@@ -15,7 +15,7 @@ export function Hero() {
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="container-page relative pb-16 pt-12 sm:pb-24 sm:pt-20 lg:pt-24">
         <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
-          <p className="eyebrow animate-fade-up">(01)&nbsp;&nbsp;AI &amp; Automation Studio</p>
+          <p className="eyebrow animate-fade-up">AI &amp; Automation Studio</p>
           <p className="hidden font-mono text-xs text-muted-foreground sm:block">Est. Morocco</p>
         </div>
 

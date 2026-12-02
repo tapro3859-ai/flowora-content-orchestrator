@@ -120,7 +120,7 @@ export function Assistant() {
       role="dialog"
       aria-label="FLOZERA demo assistant"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-      className="fixed inset-x-2 bottom-2 z-50 flex h-[min(38rem,calc(100dvh-1rem))] animate-fade-up flex-col overflow-hidden rounded-3xl border border-border-strong bg-popover shadow-elevated sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
+      className="fixed inset-x-2 bottom-2 z-50 flex h-[min(38rem,calc(100dvh-1rem))] animate-fade-up flex-col overflow-hidden rounded-lg border border-border-strong bg-popover shadow-elevated sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
     >
       <header className="flex items-center gap-2.5 border-b border-border py-3 pl-4 pr-2.5">
         <LogoMark className="size-9" />

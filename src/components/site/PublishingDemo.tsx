@@ -177,7 +177,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
           />
         ) : null}
 
-        <div className={cn("panel overflow-hidden rounded-3xl", showHeading && "mt-12")}>
+        <div className={cn("panel overflow-hidden rounded-lg", showHeading && "mt-12")}>
           {/* Top bar */}
           <div className="flex flex-col gap-4 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="min-w-0">

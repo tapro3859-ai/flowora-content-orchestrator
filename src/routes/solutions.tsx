@@ -28,7 +28,7 @@ function SolutionsPage() {
         description="FLOZERA's main product automates content publishing. The same approach powers customer agents, WhatsApp flows, prospect organization and custom workflows."
       />
       <section className="container-page pt-16 sm:pt-20">
-        <div className="panel relative overflow-hidden rounded-3xl p-6 sm:p-10">
+        <div className="panel relative overflow-hidden rounded-lg p-6 sm:p-10">
           <div className="bg-atmosphere pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">

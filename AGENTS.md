@@ -36,3 +36,4 @@ use the editor.
 - Prospecting goes through the `ProspectProvider` interface so an authorized data provider can replace `sampleProvider` later without UI changes.
 - Each nav item is its own route that reuses section components from `src/components/site`; the home page composes all sections. Why: shareable pages with their own metadata.
 - Site is dark-only: tokens in `src/styles.css`, `<html class="dark">`; no theme toggle.
+- Editorial design system: Inter Tight + Geist Mono only, solid headings (no gradient text), numbered SectionHeading index, divider-led lists over card grids, radius ≤ rounded-lg. Why: premium agency look requested; avoid template feel.

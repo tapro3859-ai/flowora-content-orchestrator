@@ -75,7 +75,7 @@ export function Prospecting() {
           description="Define who you want to reach and which public business details you need. This demo returns fictional sample records — a real, authorized data source is connected only during a client project."
         />
 
-        <div className="panel mt-12 overflow-hidden rounded-3xl lg:grid lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="panel mt-12 overflow-hidden rounded-lg lg:grid lg:grid-cols-[22rem_minmax(0,1fr)]">
           <form onSubmit={generate} className="grid content-start gap-5 border-b border-border p-5 sm:p-6 lg:border-b-0 lg:border-r">
             <div className="grid gap-2">
               <Label htmlFor="p-cat">Business category</Label>

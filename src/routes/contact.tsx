@@ -67,7 +67,7 @@ function ContactPage() {
         </div>
 
         <form
-          className="panel grid gap-5 rounded-3xl p-5 sm:p-8"
+          className="panel grid gap-5 rounded-lg p-5 sm:p-8"
           onSubmit={(e) => {
             e.preventDefault();
             if (!form.name.trim() || !emailValid) return;

@@ -47,7 +47,7 @@ export function Monitoring() {
           </p>
         </div>
 
-        <div className="panel rounded-3xl p-4 sm:p-6" aria-label="Illustrative monitoring interface">
+        <div className="panel rounded-lg p-4 sm:p-6" aria-label="Illustrative monitoring interface">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-medium">System overview</p>
             <span className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">Illustrative — not live data</span>

@@ -60,7 +60,7 @@ function AboutPage() {
           <SectionHeading eyebrow="How we work" title="Three commitments." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {PRINCIPLES.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="panel rounded-3xl p-6">
+              <article key={title} className="panel rounded-lg p-6">
                 <Icon className="size-5 text-primary" />
                 <h3 className="mt-5 text-lg font-semibold tracking-tight">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
