@@ -32,7 +32,7 @@ export function Assistant() {
 
   const send = useCallback((raw: string) => {
     const text = raw.trim().slice(0, 500);
-    if (!text) return;
+    if (!text || typing) return;
     setMessages((m) => [...m, { id: nextId++, role: "user", text, rtl: hasArabic(text) }]);
     setInput("");
     setTyping(true);
@@ -42,7 +42,7 @@ export function Assistant() {
       setMessages((m) => [...m, { id: nextId++, role: "assistant", text: r.text, links: r.links, rtl: r.lang === "ar" }]);
       setTyping(false);
     }, 650 + Math.min(text.length * 10, 700));
-  }, []);
+  }, [typing]);
 
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -60,7 +60,7 @@ export function Assistant() {
   }, []);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [messages, typing]);
 
   useEffect(() => {
@@ -82,18 +82,20 @@ export function Assistant() {
 
   if (!open) {
     return (
-      <button
+      <Button
         type="button"
+        variant="outline"
+        title="Ask FLOZERA"
         onClick={() => setOpen(true)}
-        className="group fixed bottom-4 right-4 z-50 flex items-center gap-2.5 rounded-full border border-border-strong bg-popover/95 py-2 pl-2 pr-4 text-sm font-medium shadow-elevated backdrop-blur-xl transition-all hover:border-primary/50 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-6 sm:right-6"
+        className="group fixed bottom-3 right-3 z-50 size-12 rounded-full border-border-strong bg-popover p-2 shadow-elevated sm:bottom-6 sm:right-6 sm:h-12 sm:w-auto sm:gap-2 sm:px-4"
         aria-label="Ask FLOZERA — open the demo assistant"
       >
         <span className="relative">
           <LogoMark className="size-8" />
           <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-popover bg-success" />
         </span>
-        Ask FLOZERA
-      </button>
+        <span className="sr-only sm:not-sr-only">Ask FLOZERA</span>
+      </Button>
     );
   }
 
@@ -119,31 +121,32 @@ export function Assistant() {
     <div
       role="dialog"
       aria-label="FLOZERA demo assistant"
-      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
       className="fixed inset-x-2 bottom-2 z-50 flex h-[min(38rem,calc(100dvh-1rem))] animate-fade-up flex-col overflow-hidden rounded-lg border border-border-strong bg-popover shadow-elevated sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
     >
-      <header className="flex items-center gap-2.5 border-b border-border py-3 pl-4 pr-2.5">
-        <LogoMark className="size-9" />
-        <div className="min-w-0 flex-1">
+      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-border p-3">
+        <div className="flex min-w-0 items-center gap-2"><LogoMark className="size-8 shrink-0" />
+        <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-[0.14em]">FLOZERA</p>
           <p className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
-            <span className="size-1.5 shrink-0 rounded-full bg-success" /> Demo Assistant · Online
+            <span className="size-1.5 shrink-0 rounded-full bg-success" /> Demo Assistant
           </p>
         </div>
-        <IconBtn label="Reset conversation" onClick={reset}>
-          <RotateCcw />
-        </IconBtn>
-        <IconBtn label="Clear conversation" onClick={clear}>
-          <Trash2 />
-        </IconBtn>
+        </div>
+        <div className="flex shrink-0">
         <IconBtn label="Minimize assistant" onClick={() => setMinimized(true)}>
           <Minus />
         </IconBtn>
         <IconBtn label="Close assistant" onClick={() => setOpen(false)}>
           <X />
         </IconBtn>
+        </div>
       </header>
-
+      <div className="flex items-center gap-1 border-b border-border px-3 py-1">
+        <IconBtn label="Reset conversation" onClick={reset}><RotateCcw /></IconBtn>
+        <IconBtn label="Clear conversation" onClick={clear}><Trash2 /></IconBtn>
+        <span className="ml-2 text-xs text-muted-foreground">Local demo · sample answers</span>
+      </div>
       <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
         {messages.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">Conversation cleared. Ask a question below.</p> : null}
         {messages.map((m) => (
@@ -151,7 +154,7 @@ export function Assistant() {
             <div
               dir={m.rtl ? "rtl" : "ltr"}
               className={cn(
-                "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+                "max-w-[88%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed",
                 m.role === "user" ? "rounded-br-md bg-primary text-primary-foreground" : "rounded-bl-md border border-border bg-surface-raised",
               )}
             >
@@ -190,7 +193,7 @@ export function Assistant() {
         ))}
         {typing ? (
           <div className="flex justify-start" aria-label="Assistant is typing">
-            <div className="flex gap-1 rounded-2xl rounded-bl-md border border-border bg-surface-raised px-3.5 py-3">
+            <div className="flex gap-1 rounded-lg rounded-bl-md border border-border bg-surface-raised px-3.5 py-3">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="size-1.5 animate-typing rounded-full bg-muted-foreground" style={{ animationDelay: `${i * 0.15}s` }} />
               ))}
@@ -203,7 +206,7 @@ export function Assistant() {
             <ul className="flex flex-col items-start gap-1.5">
               {SUGGESTED_QUESTIONS.map((q) => (
                 <li key={q}>
-                  <button type="button" onClick={() => send(q)} className="rounded-full border border-border-strong px-3 py-1.5 text-left text-xs text-foreground/90 transition-colors hover:border-primary/50 hover:bg-primary/10">
+                  <button type="button" onClick={() => send(q)} className="min-h-11 rounded-md border border-border-strong px-3 py-2 text-left text-xs text-foreground/90 transition-colors hover:border-primary/50 hover:bg-primary/10">
                     {q}
                   </button>
                 </li>
@@ -247,7 +250,7 @@ export function Assistant() {
             }
           }}
           placeholder="Ask a question — EN, FR or الدارجة"
-          className="max-h-28 min-h-10 min-w-0 flex-1 resize-none placeholder:truncate rounded-2xl border border-input bg-surface px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+          className="max-h-28 min-h-10 min-w-0 flex-1 resize-none placeholder:truncate rounded-lg border border-input bg-surface px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
         />
         <Button type="submit" size="icon" className="size-10 shrink-0" disabled={!input.trim() || typing} aria-label="Send message">
           <ArrowUp />
@@ -260,14 +263,16 @@ export function Assistant() {
 
 function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="icon"
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
+      className="grid size-10 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
     >
       {children}
-    </button>
+    </Button>
   );
 }

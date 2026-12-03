@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { SectionHeading } from "./Section";
 
 const selectClass =
-  "h-10 w-full rounded-lg border border-input bg-surface px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "h-11 w-full rounded-lg border border-input bg-surface px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const LANGS: { id: ProspectLang; label: string }[] = [
   { id: "en", label: "English" },
@@ -75,7 +75,7 @@ export function Prospecting() {
           description="Define who you want to reach and which public business details you need. This demo returns fictional sample records — a real, authorized data source is connected only during a client project."
         />
 
-        <div className="panel mt-12 overflow-hidden rounded-lg lg:grid lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="panel mt-8 overflow-hidden rounded-lg lg:grid lg:grid-cols-[22rem_minmax(0,1fr)]">
           <form onSubmit={generate} className="grid content-start gap-5 border-b border-border p-5 sm:p-6 lg:border-b-0 lg:border-r">
             <div className="grid gap-2">
               <Label htmlFor="p-cat">Business category</Label>
@@ -91,7 +91,7 @@ export function Prospecting() {
               <Label htmlFor="p-loc">Location</Label>
               <div className="relative">
                 <MapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="p-loc" value={location} maxLength={60} onChange={(e) => setLocation(e.target.value)} className="h-10 bg-surface pl-9" placeholder="City or area" />
+                <Input id="p-loc" value={location} maxLength={60} onChange={(e) => setLocation(e.target.value)} className="h-11 bg-surface pl-9" placeholder="City or area" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -138,8 +138,8 @@ export function Prospecting() {
           </form>
 
           <div className="min-w-0 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <span className="rounded-full border border-warning/30 bg-warning/10 px-2.5 py-1 text-xs font-medium text-warning">Sample Data</span>
                 {result ? <span className="text-xs text-muted-foreground">{result.rows.length} fictional records</span> : null}
               </div>
@@ -148,7 +148,7 @@ export function Prospecting() {
               </Button>
             </div>
 
-            <div className="mt-4 max-h-[26rem] overflow-auto rounded-2xl border border-border bg-surface" dir={result?.query.lang === "ar" ? "rtl" : "ltr"}>
+            <div className="mt-4 max-h-[26rem] overflow-auto rounded-lg border border-border bg-surface" dir={result?.query.lang === "ar" ? "rtl" : "ltr"}>
               {result ? (
                 <table className="w-full min-w-[40rem] text-left text-sm">
                   <thead className="sticky top-0 bg-surface-raised text-xs text-muted-foreground">

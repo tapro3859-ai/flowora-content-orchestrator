@@ -9,6 +9,8 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: "How FLOZERA handles information shared through this website and client data in automation projects." },
       { property: "og:title", content: "Privacy Policy — FLOZERA" },
       { property: "og:description", content: "How FLOZERA handles information shared through this website and client data in automation projects." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PrivacyPage,

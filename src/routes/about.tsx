@@ -40,7 +40,7 @@ function AboutPage() {
         title="Building a technology company for ambitious businesses."
         description="FLOZERA is an AI & Automation company from Morocco. Our vision: become a major technology company that helps Moroccan and international businesses solve problems, simplify work and grow."
       />
-      <section className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-2">
+      <section className="container-page grid gap-7 py-20 sm:gap-12 sm:py-28 lg:grid-cols-2">
         <SectionHeading
           eyebrow="What we build"
           title="Focused systems, honestly scoped."
@@ -48,7 +48,7 @@ function AboutPage() {
         />
         <ul className="grid gap-2.5 self-center">
           {BUILD.map((b, i) => (
-            <li key={b} className="inset-panel flex items-center gap-4 rounded-2xl px-4 py-3.5">
+            <li key={b} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-b border-border px-1 py-4">
               <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-sm sm:text-base">{b}</span>
             </li>

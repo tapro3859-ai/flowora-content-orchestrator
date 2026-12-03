@@ -109,7 +109,8 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
   }, [sim.log.length]);
 
   const selectedIds = PLATFORMS.filter((p) => selected[p.id]).map((p) => p.id);
-  const content = CONTENT_SAMPLES[lang][variant % CONTENT_SAMPLES[lang].length]!;
+  const content = CONTENT_SAMPLES[lang][variant % CONTENT_SAMPLES[lang].length] ?? CONTENT_SAMPLES.en[0];
+  if (!content) throw new Error("Publishing sample content is unavailable.");
   const dir = CONTENT_LANGUAGES.find((l) => l.id === lang)?.dir ?? "ltr";
   const running = sim.phase === "running";
 
@@ -172,8 +173,8 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
           <SectionHeading
             index="01"
             eyebrow="Primary system · Interactive demo"
-            title="See Your Content Move From Upload to Publishing."
-            description="Explore a simulated publishing workflow and experience how FLOZERA organizes the process."
+            title="Content Publishing System. From File to Feed."
+            description="Prepare a video, set a schedule and choose your destinations. Platform capabilities in client projects depend on configuration, supported integrations and account permissions."
           />
         ) : null}
 
@@ -185,8 +186,8 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
                 FLOZERA System <span className="text-border-strong">/</span> Workspace <span className="text-border-strong">/</span>{" "}
                 <span className="text-foreground">Summer campaign</span>
               </p>
-              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning/10 px-2.5 py-1 text-xs font-medium text-warning">
-                <FlaskConical className="size-3.5" /> Interactive Demo — simulated publishing
+              <p className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-md border border-warning/30 bg-warning/10 px-2.5 py-1 text-xs font-medium text-warning">
+                <FlaskConical className="size-3.5" /> Interactive Simulation — Sample Data
               </p>
             </div>
             <Button size="lg" onClick={run} disabled={running} className="w-full sm:w-auto" aria-describedby="demo-status">
@@ -208,7 +209,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
 
           {/* Progress */}
           <div className="border-b border-border px-4 py-3 sm:px-6">
-            <div className="flex items-center justify-between gap-4 text-xs">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-xs">
               <p id="demo-status" aria-live="polite" className="min-w-0 truncate text-muted-foreground">
                 {currentStep}
               </p>
@@ -227,9 +228,9 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
           {/* Workspace */}
           <div className="grid grid-cols-[minmax(0,1fr)] gap-0 p-4 sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_2.5rem_minmax(0,1.2fr)_2.5rem_minmax(0,1fr)] lg:items-stretch">
             {/* A. Source */}
-            <div className={cn("inset-panel rounded-2xl p-4 transition-all duration-500", sim.source === "active" && "border-primary/60 shadow-glow")}>
+            <div className={cn("inset-panel rounded-lg p-4 transition-all duration-500", sim.source === "active" && "border-primary/60 shadow-glow")}>
               <CardLabel icon={<FolderOpen className="size-3.5" />} label="Source video" status={sim.source} />
-              <div className="thumb-scene relative mt-3 aspect-video overflow-hidden rounded-xl ring-1 ring-border-strong">
+              <div className="thumb-scene relative mt-3 aspect-video overflow-hidden rounded-md ring-1 ring-border-strong">
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/70 to-transparent" />
                 <div className="absolute left-1/2 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-background/50 ring-1 ring-foreground/20 backdrop-blur">
                   <Play className="ml-0.5 size-4 fill-foreground text-foreground" />
@@ -249,7 +250,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
                 </dd>
               </dl>
               <p className="mt-2 text-[11px] text-muted-foreground">Illustrative sample values</p>
-              <div className="mt-4 rounded-xl border border-border bg-card p-3">
+              <div className="mt-4 rounded-md border border-border bg-card p-3">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <CalendarClock className="size-3.5 text-primary" /> Scheduled for
                 </div>
@@ -272,7 +273,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
             <Connector active={sim.source === "active"} done={sim.source === "done"} />
 
             {/* B. Content preparation */}
-            <div className={cn("inset-panel rounded-2xl p-4 transition-all duration-500", sim.processing === "active" && "border-primary/60 shadow-glow")}>
+            <div className={cn("inset-panel rounded-lg p-4 transition-all duration-500", sim.processing === "active" && "border-primary/60 shadow-glow")}>
               <div className="flex items-start justify-between gap-3">
                 <CardLabel icon={<Cpu className="size-3.5" />} label="AI content preparation" status={sim.processing} />
               </div>
@@ -288,7 +289,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
                     disabled={running}
                     onClick={() => setLang(l.id)}
                     className={cn(
-                      "rounded-full border px-3 py-1 text-xs transition-colors disabled:opacity-50",
+                      "min-h-11 rounded-md border px-3 py-2 text-sm transition-colors disabled:opacity-50",
                       lang === l.id ? "border-primary/50 bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -349,7 +350,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
                       </span>
                       <div
                         className={cn(
-                          "inset-panel flex items-center gap-3 rounded-2xl p-3 transition-all duration-300",
+                          "inset-panel flex items-center gap-2 rounded-lg p-3 transition-all duration-300",
                           off && "opacity-50",
                           moving && "border-primary/50",
                           st === "published" && "border-success/40",
@@ -382,7 +383,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
           <div className="grid grid-cols-[minmax(0,1fr)] border-t border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
             <div className="p-4 sm:p-6">
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Activity log</p>
-              <ol ref={logRef} aria-live="polite" className="mt-3 h-44 space-y-1.5 overflow-y-auto rounded-xl border border-border bg-surface p-3 font-mono text-xs">
+              <ol ref={logRef} aria-live="polite" className="mt-3 h-44 space-y-1.5 overflow-y-auto rounded-md border border-border bg-surface p-3 font-mono text-xs">
                 {sim.log.length === 0 ? (
                   <li className="text-muted-foreground">Run the workflow to see simulated activity.</li>
                 ) : (
@@ -433,7 +434,7 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
       </div>
 
       <Dialog open={scheduleOpen} onOpenChange={setScheduleOpen}>
-        <DialogContent className="max-w-[calc(100vw-2rem)] rounded-2xl border-border bg-popover sm:max-w-md">
+        <DialogContent className="max-w-[calc(100vw-2rem)] rounded-lg border-border bg-popover sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Edit schedule</DialogTitle>
             <DialogDescription>Choose when this sample video should be published in the demo.</DialogDescription>
@@ -473,9 +474,9 @@ export function PublishingDemo({ showHeading = true }: { showHeading?: boolean }
 
 function CardLabel({ icon, label, status }: { icon: React.ReactNode; label: string; status: NodeStatus }) {
   return (
-    <div className="flex w-full items-center justify-between gap-2">
-      <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-        <span className="text-primary">{icon}</span>
+    <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+      <span className="flex min-w-0 items-start gap-2 text-xs font-medium uppercase text-muted-foreground">
+        <span className="shrink-0 text-primary">{icon}</span>
         {label}
       </span>
       <span
@@ -530,7 +531,7 @@ function Connector({ active, done }: { active: boolean; done: boolean }) {
 
 function Row({ k, v }: { k: string; v: string }) {
   return (
-    <div className="flex items-start justify-between gap-4">
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
       <dt className="shrink-0 text-muted-foreground">{k}</dt>
       <dd className="min-w-0 text-right">{v}</dd>
     </div>

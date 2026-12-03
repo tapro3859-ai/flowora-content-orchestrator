@@ -4,7 +4,7 @@ import { PLATFORMS } from "@/lib/publishing-sim";
 import { cn } from "@/lib/utils";
 import { PlatformIcon } from "./PlatformIcon";
 
-const STEPS = ["Received", "Scheduled", "Generated", "Distributing"];
+const STEPS = ["Prepare", "Schedule", "Generate", "Distribute"];
 const LAST = 5;
 
 export function HeroPreview() {
@@ -25,8 +25,8 @@ export function HeroPreview() {
   return (
     <div className="panel relative w-full rounded-lg p-4 sm:p-5" aria-label="Animated product preview of the FLOZERA publishing system">
 
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-success" />
           FLOZERA System
           <span className="hidden rounded-full border border-border px-2 py-0.5 sm:inline">Product preview · simulated</span>
@@ -36,8 +36,9 @@ export function HeroPreview() {
         </div>
       </div>
 
+      <p className="mt-2 text-xs text-warning">Interactive Simulation — Sample Data</p>
       {/* Source file */}
-      <div key={stage === 0 ? "enter" : "static"} className={cn("inset-panel mt-4 flex items-center gap-3 rounded-2xl p-3", stage === 0 && "animate-slide-in")}>
+      <div key={stage === 0 ? "enter" : "static"} className={cn("inset-panel mt-4 flex items-center gap-3 rounded-lg p-3", stage === 0 && "animate-slide-in")}>
         <div className="thumb-scene relative grid h-12 w-9 shrink-0 place-items-center overflow-hidden rounded-lg ring-1 ring-border-strong">
           <Film className="size-3.5 text-foreground/80" />
         </div>
@@ -67,7 +68,7 @@ export function HeroPreview() {
       </ol>
 
       {/* Generated content */}
-      <div className="inset-panel mt-4 rounded-2xl p-3.5">
+      <div className="inset-panel mt-4 min-h-36 rounded-lg p-3.5">
         <div className="flex items-center gap-1.5 text-[11px] font-medium text-primary">
           <Sparkles className="size-3.5" /> Prepared content
         </div>
@@ -110,12 +111,12 @@ export function HeroPreview() {
         {PLATFORMS.map((p, i) => {
           const s = status(i);
           return (
-            <li key={p.id} className={cn("inset-panel flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-1.5 py-2.5 transition-colors", s === "Published" && "border-success/30")}>
+            <li key={p.id} className={cn("inset-panel flex min-w-0 flex-col items-center gap-1.5 rounded-md px-1 py-2.5 transition-colors", s === "Published" && "border-success/30")}>
               <PlatformIcon id={p.id} className="size-8 rounded-lg" />
-              <span className="hidden max-w-full truncate text-xs font-medium sm:block">{p.name}</span>
+              <span className="max-w-full text-xs font-medium">{p.name}</span>
               <span className={cn("flex items-center gap-1 text-[11px]", s === "Published" ? "text-success" : s === "Publishing" ? "text-primary" : "text-muted-foreground")}>
                 {s === "Published" ? <Check className="size-3" /> : <span className={cn("size-1.5 rounded-full bg-current", s === "Publishing" && "animate-pulse")} />}
-                <span className="truncate">{s}</span>
+                <span className="truncate">{s === "Published" ? "Demo done" : s}</span>
               </span>
             </li>
           );

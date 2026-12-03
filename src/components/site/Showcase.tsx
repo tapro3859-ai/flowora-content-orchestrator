@@ -1,46 +1,39 @@
 import { ArrowUpRight, Bot, MapPinned, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { openAssistant } from "@/lib/site";
 import { SectionHeading } from "./Section";
 
 const ITEMS = [
-  { icon: Send, title: "Content Publishing System", text: "One prepared video, scheduled once and delivered to the selected social platforms.", to: "/demo" as const },
-  { icon: Bot, title: "AI Customer Assistant", text: "Answers common questions in English, French and Darija, and hands visitors to WhatsApp.", to: "/contact" as const },
-  { icon: MapPinned, title: "Business Prospecting", text: "Organized lists of local businesses, filtered and exported for follow-up.", to: "/solutions" as const },
+  { icon: Send, title: "Content Publishing System", text: "One prepared video, scheduled once and prepared for selected social platforms.", stages: ["Video", "Prepare", "Publish"] },
+  { icon: Bot, title: "AI Customer Assistant", text: "Curated answers in English, French and Darija, with a direct link to WhatsApp.", stages: ["Question", "Answer", "Contact"] },
+  { icon: MapPinned, title: "Business Prospecting", text: "Fictional business records, organized by your selected fields and ready to export.", stages: ["Criteria", "Sample Data", "CSV"] },
 ];
 
 export function Showcase() {
   return (
-    <section className="border-t border-border py-20 sm:py-28">
+    <section className="border-t border-border bg-surface py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading
-          index="06"
-          eyebrow="Showcase"
-          title="What FLOZERA builds, in practice."
-          description="Interactive demo concepts you can try on this site. They are simulations that show the experience clients receive — not client case studies."
-        />
-        <ul className="mt-14 border-t border-border-strong">
-          {ITEMS.map(({ icon: Icon, title, text, to }, i) => (
-            <li key={title} className="border-b border-border">
-              <Link
-                to={to}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 py-8 sm:py-10 md:grid-cols-[4rem_minmax(0,1.3fr)_minmax(0,1fr)_auto]"
-              >
-                <span className="hidden font-mono text-xs text-muted-foreground md:block">0{i + 1}</span>
-                <h3 className="text-display text-2xl transition-colors group-hover:text-primary sm:text-4xl">{title}</h3>
-                <span className="col-span-2 row-start-2 flex min-w-0 items-start gap-3 text-sm leading-relaxed text-muted-foreground md:col-span-1 md:row-start-auto">
-                  <Icon className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span>
-                    <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/70">Concept Demo</span>
-                    {text}
-                  </span>
-                </span>
-                <span className="col-start-2 row-start-1 grid size-11 place-items-center rounded-full border border-border-strong transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground md:col-start-auto md:row-start-auto">
-                  <ArrowUpRight className="size-4" />
-                </span>
-              </Link>
-            </li>
+        <SectionHeading index="05" eyebrow="Showcase" title="Explore what a system can feel like." description="Interactive demo concepts — not client case studies or live services." />
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
+          {ITEMS.map(({ icon: Icon, title, text, stages }, i) => (
+            <article key={title} className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card">
+              <div className="border-b border-border bg-surface-raised p-5 sm:p-6">
+                <div className="flex items-center justify-between"><Icon className="size-7 text-primary" /><span className="font-mono text-xs text-muted-foreground">0{i + 1} / Concept Demo</span></div>
+                <div className="mt-8 grid grid-cols-3 gap-2 text-center text-xs text-muted-foreground">
+                  {stages.map((s, j) => <div key={s} className="border-t-2 border-primary/40 pt-3"><span className="mb-1 block font-mono text-primary">0{j + 1}</span>{s}</div>)}
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="text-xl font-semibold leading-tight">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <div className="mt-auto pt-5">
+                  {i === 1 ? <Button variant="outline" onClick={() => openAssistant()}>Try the assistant <ArrowUpRight /></Button> : <Button asChild variant="outline"><Link to={i === 0 ? "/demo" : "/solutions"} hash={i === 2 ? "prospecting" : ""}>Explore demo <ArrowUpRight /></Link></Button>}
+                </div>
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

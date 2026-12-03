@@ -8,19 +8,19 @@ import { SectionHeading } from "./Section";
 
 function ServiceCard({ n, icon, title, text, visual, note, actions }: { n: string; icon: ReactNode; title: string; text: string; visual: ReactNode; note?: string; actions: ReactNode }) {
   return (
-    <article className="group grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-border py-12 transition-colors first:border-t-0 sm:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
+    <article className="group flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary/40 sm:p-7">
       <div className="flex min-w-0 flex-col">
         <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
           <span className="text-primary">{n}</span>
           <span className="h-px w-8 bg-border-strong transition-all duration-500 group-hover:w-14 group-hover:bg-primary" aria-hidden="true" />
           <span className="text-primary [&>svg]:size-4">{icon}</span>
         </div>
-        <h3 className="text-display mt-6 text-3xl sm:text-[2.75rem]">{title}</h3>
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">{text}</p>
+        <h3 className="text-display mt-4 text-2xl leading-tight sm:text-3xl">{title}</h3>
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">{text}</p>
         {note ? <p className="mt-4 max-w-lg border-l border-primary/50 pl-3 text-xs text-muted-foreground">{note}</p> : null}
-        <div className="mt-8 flex flex-wrap gap-2 lg:mt-auto lg:pt-8">{actions}</div>
+        <div className="mt-5 flex flex-wrap gap-2">{actions}</div>
       </div>
-      <div className="inset-panel self-start rounded-lg p-4 sm:p-6">{visual}</div>
+      <div className="mt-auto border-t border-border pt-5">{visual}</div>
     </article>
   );
 }
@@ -28,7 +28,7 @@ function ServiceCard({ n, icon, title, text, visual, note, actions }: { n: strin
 function Bubble({ from, children }: { from: "customer" | "agent"; children: ReactNode }) {
   return (
     <div className={cn("flex", from === "agent" ? "justify-start" : "justify-end")}>
-      <p className={cn("max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed", from === "agent" ? "rounded-bl-md bg-surface-raised" : "rounded-br-md bg-primary/20")}>{children}</p>
+      <p className={cn("max-w-[85%] rounded-lg px-3 py-2 text-xs leading-relaxed", from === "agent" ? "rounded-bl-md bg-surface-raised" : "rounded-br-md bg-primary/20")}>{children}</p>
     </div>
   );
 }
@@ -47,12 +47,12 @@ export function Services() {
     <section id="solutions" className="border-t border-border py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
-          index="05"
+          index="04"
           eyebrow="Additional solutions"
           title="More systems, built the same way."
           description="Alongside content publishing, FLOZERA builds focused automation for customer conversations, prospecting, and daily operations."
         />
-        <div className="mt-10 border-t border-border-strong">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
           <ServiceCard
             n="01"
             icon={<Bot className="size-5" />}

@@ -10,11 +10,11 @@ const FOUNDER_NAME = "Founder, FLOZERA";
 export function Founder() {
   return (
     <section className="border-t border-border py-20 sm:py-28">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="relative mx-auto w-full max-w-sm">
+      <div className="container-page grid items-center gap-7 sm:gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm">
                     <div className="panel relative aspect-[4/5] overflow-hidden rounded-lg">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt={FOUNDER_NAME} className="size-full object-cover object-top" />
+              <img src={FOUNDER_PHOTO} alt={FOUNDER_NAME} loading="lazy" decoding="async" width={768} height={1024} className="size-full object-cover object-top" />
             ) : (
               <div className="grid size-full place-items-center bg-surface">
                 <div className="text-center text-muted-foreground">
@@ -30,8 +30,8 @@ export function Founder() {
           </div>
         </div>
         <div className="max-w-xl">
-          <p className="eyebrow"><span className="text-muted-foreground">(07)</span>&nbsp;&nbsp;The founder</p>
-          <h2 className="text-display mt-5 text-[2.25rem] sm:text-6xl">A personal commitment behind every system.</h2>
+          <p className="eyebrow"><span className="text-muted-foreground">(06)</span>&nbsp;&nbsp;The founder</p>
+          <h2 className="text-display mt-5 text-[1.875rem] leading-[1.12] sm:text-5xl">A personal commitment behind every system.</h2>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
             FLOZERA started from a simple belief: businesses in Morocco and beyond deserve the same smart tools as the world's
             leading companies. Every project is scoped personally, built around how your team works, and looked after once it is live.

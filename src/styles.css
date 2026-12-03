@@ -190,8 +190,8 @@
   --warning: oklch(0.83 0.13 80);
   --surface: #0c1210;
   --surface-raised: #16201c;
-  --border: oklch(1 0 0 / 0.075);
-  --border-strong: oklch(1 0 0 / 0.14);
+  --border: oklch(1 0 0 / 0.12);
+  --border-strong: oklch(1 0 0 / 0.2);
   --input: oklch(1 0 0 / 0.12);
   --ring: color-mix(in oklab, #00d695 60%, transparent);
 
@@ -230,7 +230,7 @@
   margin-inline: auto;
   width: 100%;
   max-width: 76rem;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
   }
@@ -240,15 +240,15 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--primary);
 }
 
 @utility text-display {
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   line-height: 1;
-  font-weight: 700;
+  font-weight: 650;
   text-wrap: balance;
 }
 
@@ -258,9 +258,11 @@
 }
 
 @utility reveal {
-  animation: fade-up linear both;
-  animation-timeline: view();
-  animation-range: entry 0% entry 40%;
+  @supports (animation-timeline: view()) {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
 }
 
 @utility panel {
@@ -347,7 +349,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   ::selection {
     background: color-mix(in oklab, var(--primary) 40%, transparent);
@@ -368,4 +370,19 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@layer base {
+  a:focus-visible, button:focus-visible, select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+  input, select, textarea { min-width: 0; }
+  h1, h2, h3 { overflow-wrap: break-word; }
+}
+@media (max-width: 639px) {
+  section.py-20 { padding-block: 3.25rem; }
+  section.py-16 { padding-block: 3rem; }
+  main { padding-bottom: 4.5rem; }
+  .eyebrow { font-size: 0.6875rem; line-height: 1.5; }
 }

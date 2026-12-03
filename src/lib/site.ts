@@ -25,12 +25,10 @@ export function openAssistant(question?: string) {
   window.dispatchEvent(new CustomEvent(ASSISTANT_OPEN_EVENT, { detail: { question } }));
 }
 
-/** Placeholder social profiles — replace each href with the real profile URL. */
+/** Verified business profiles; do not add unverified destinations. */
 export const SOCIAL_LINKS = [
-  { id: "instagram", label: "Instagram", href: "#" },
-  { id: "facebook", label: "Facebook", href: "#" },
-  { id: "linkedin", label: "LinkedIn", href: "#" },
-  { id: "tiktok", label: "TikTok", href: "#" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/flozera1?avpt=MWkyNXA3N3JyNzN6bA==" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596248680254" },
 ] as const;
 
 export const SERVICE_LINKS = [
@@ -39,6 +37,15 @@ export const SERVICE_LINKS = [
   { id: "whatsapp", label: "WhatsApp Automation" },
   { id: "prospecting", label: "Business Prospecting" },
   { id: "custom", label: "Custom Automation" },
+  { id: "website", label: "Website or Software" },
 ] as const;
 
 export const TAGLINE = "Smarter Solutions. Greater Possibilities.";
+
+export function contactService(value: unknown): string {
+  return typeof value === "string" && SERVICE_LINKS.some((s) => s.id === value) ? value : "publishing";
+}
+
+export function validInquiry(name: string, email: string): boolean {
+  return Boolean(name.trim()) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}

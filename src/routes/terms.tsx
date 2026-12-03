@@ -9,6 +9,8 @@ export const Route = createFileRoute("/terms")({
       { name: "description", content: "Terms for using the FLOZERA website and how service agreements are set up." },
       { property: "og:title", content: "Terms & Conditions — FLOZERA" },
       { property: "og:description", content: "Terms for using the FLOZERA website and how service agreements are set up." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TermsPage,
