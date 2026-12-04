@@ -12,7 +12,8 @@ import { CONTACT, SOCIAL_LINKS, SERVICE_LINKS, contactService, validInquiry, wha
 const SERVICES = SERVICE_LINKS;
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>): { service: string } => ({ service: contactService(search["service"]) }),
+  validateSearch: (search: Record<string, unknown>): { service?: string } =>
+    typeof search["service"] === "string" ? { service: contactService(search["service"]) } : {},
   head: () => ({
     meta: [
       { title: "Contact FLOZERA — Talk About Your Automation" },
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const { service } = Route.useSearch();
+  const service = contactService(Route.useSearch().service);
   const navigate = Route.useNavigate();
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
   const [sent, setSent] = useState<null | "whatsapp" | "email">(null);

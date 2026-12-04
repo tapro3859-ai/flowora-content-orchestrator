@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SUGGESTED_QUESTIONS, detectIntent, detectLanguage, getAssistantReply } from "@/lib/assistant";
 import { buildTimeline, validateSelection } from "@/lib/publishing-sim";
+import { contactService, validInquiry, SOCIAL_LINKS } from "@/lib/site";
 import { generateSampleProspects, toCsv } from "@/lib/prospecting";
 
 describe("assistant", () => {
@@ -66,5 +67,23 @@ describe("prospecting sample data", () => {
     const lines = toCsv(rows, ["name", "city"], "en").split("\n");
     expect(lines[1]).toBe("Business name,City");
     expect(lines).toHaveLength(12);
+  });
+});
+
+describe("contact", () => {
+  it("preselects only known services", () => {
+    for (const id of ["publishing", "ai-agent", "whatsapp", "prospecting", "custom"]) expect(contactService(id)).toBe(id);
+    expect(contactService("unknown")).toBe("publishing");
+  });
+  it("requires a name and valid email", () => {
+    expect(validInquiry("Sara", "sara@example.com")).toBe(true);
+    expect(validInquiry("", "sara@example.com")).toBe(false);
+    expect(validInquiry("Sara", "nope")).toBe(false);
+  });
+  it("uses only the exact verified social URLs", () => {
+    expect(SOCIAL_LINKS.map((s) => s.href)).toEqual([
+      "https://www.instagram.com/flozera1?avpt=MWkyNXA3N3JyNzN6bA==",
+      "https://www.facebook.com/profile.php?id=61596248680254",
+    ]);
   });
 });
