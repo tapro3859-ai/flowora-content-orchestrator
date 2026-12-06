@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/site/Section";
 import { Services } from "@/components/site/Services";
 import { Value } from "@/components/site/Value";
 import { Showcase } from "@/components/site/Showcase";
+import { BrandIntro } from "@/components/site/BrandIntro";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +29,7 @@ function Index() {
   return (
     <>
       <Hero />
+      <BrandIntro />
       <Value />
       <PublishingDemo />
       <HowItWorks />
