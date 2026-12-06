@@ -38,4 +38,3 @@ use the editor.
 - Site is dark-only: tokens in `src/styles.css`, `<html class="dark">`; no theme toggle.
 - Editorial design system: Inter Tight + Geist Mono only, solid headings (no gradient text), numbered SectionHeading index, radius ≤ rounded-lg, 44px minimum tap targets. Why: premium agency look requested; avoid template feel.
 - Contact service preselection and form validation live in `src/lib/site.ts` (`contactService`, `validInquiry`); the form only prepares WhatsApp/email messages, never claims sending. Why: no email backend.
-- Homepage brand media uses CDN asset pointers and a native, user-initiated video player with a poster and no preloading. Why: preserve accessible playback without unexpected sound or unnecessary mobile downloads.
