@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CONTACT, SOCIAL_LINKS, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SectionHeading({
@@ -48,32 +47,24 @@ export function PageHeader({ eyebrow, title, description }: { eyebrow: string; t
 export function CtaBand() {
   return (
     <section className="border-t border-border bg-surface">
-      <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-10 py-20 sm:py-28 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
         <div className="reveal">
-          <p className="eyebrow">Start a conversation</p>
+          <p className="eyebrow">Tailored proposals</p>
           <h2 className="text-display mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl">
-            Let's Build a System That Works for <span className="text-primary">Your Business.</span>
+            Solutions Built Around <span className="text-primary">Your Business.</span>
           </h2>
         </div>
         <div className="lg:pb-3">
           <p className="max-w-md text-muted-foreground">
-            Tell us what your team does manually today. We'll discuss your requirements and identify what can realistically be automated.
+            Every business has different needs. Tell us about your workflow, goals, and requirements, and FLOZERA will help identify the right automation approach.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a href={whatsappLink("Hello FLOZERA, I'd like to discuss automating my business.")} target="_blank" rel="noopener noreferrer">
-                <MessageCircle /> Discuss on WhatsApp
-              </a>
+              <Link to="/contact">Discuss Your Project <ArrowRight /></Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to="/contact">
-                Contact FLOZERA <ArrowRight />
-              </Link>
+              <Link to="/demo">Explore the Live Demo</Link>
             </Button>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href={CONTACT.emailHref} className="min-h-11 break-all py-2 text-muted-foreground hover:text-primary">{CONTACT.email}</a>
-            {SOCIAL_LINKS.map((s) => <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="min-h-11 py-2 text-muted-foreground hover:text-primary">{s.label}</a>)}
           </div>
         </div>
       </div>

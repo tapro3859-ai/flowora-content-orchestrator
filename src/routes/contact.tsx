@@ -50,7 +50,7 @@ function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Let's Build a System That Works for Your Business."
-        description="Tell us how your team works today. We'll review what can be automated, which integrations are needed, and how maintenance would work."
+        description="Tell us what your team does manually today. We'll discuss your requirements and identify what can realistically be automated."
       />
       <section className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="grid content-start gap-3">

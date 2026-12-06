@@ -1,24 +1,21 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, NAV_ITEMS, SERVICE_LINKS, SOCIAL_LINKS, TAGLINE } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="container-page py-10 sm:py-16">
-        <p className="eyebrow">Get in touch</p>
-        <a href={CONTACT.emailHref} className="group mt-6 inline-flex max-w-full items-start gap-3 text-display text-xl break-normal sm:break-normal transition-colors hover:text-primary sm:text-4xl lg:text-5xl">
-          {CONTACT.email}
-          <ArrowUpRight className="mt-1 size-5 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 sm:size-9" />
-        </a>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
-          <Button asChild size="lg">
-            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle /> Chat on WhatsApp</a>
-          </Button>
-          <a href={CONTACT.phoneHref} className="font-mono text-sm text-muted-foreground hover:text-foreground">{CONTACT.phoneDisplay}</a>
+      <div className="container-page grid gap-6 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <div className="min-w-0">
+          <p className="eyebrow">Get in touch</p>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">Tell us about your workflow. We usually start on WhatsApp, and email works too.</p>
         </div>
+        <ul className="grid gap-2 text-sm sm:grid-cols-3 sm:gap-3" aria-label="Contact details">
+          <li><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-2 transition-colors hover:border-primary/40"><MessageCircle className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block text-xs text-muted-foreground">WhatsApp</span>Chat with us</span></a></li>
+          <li><a href={CONTACT.emailHref} className="flex min-h-11 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-2 transition-colors hover:border-primary/40"><Mail className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block text-xs text-muted-foreground">Email</span><span className="block truncate">{CONTACT.email}</span></span></a></li>
+          <li><a href={CONTACT.phoneHref} className="flex min-h-11 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-2 transition-colors hover:border-primary/40"><Phone className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block text-xs text-muted-foreground">Phone</span><span className="font-mono">{CONTACT.phoneDisplay}</span></span></a></li>
+        </ul>
       </div>
 
       <div className="border-t border-border">
