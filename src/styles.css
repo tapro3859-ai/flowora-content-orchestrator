@@ -386,3 +386,15 @@
   main { padding-bottom: 4.5rem; }
   .eyebrow { font-size: 0.6875rem; line-height: 1.5; }
 }
+
+/* Hero 3D sculpture (CSS 3D, no WebGL). */
+.hero3d { perspective: 1100px; --px: 0; --py: 0; }
+.hero3d-stage, .hero3d-layer { transform-style: preserve-3d; }
+.hero3d-stage {
+  transform: rotateY(calc(var(--px) * 1deg)) rotateX(calc(var(--py) * 1deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes hero-spin { to { rotate: z 360deg; } }
+@keyframes hero-float { 50% { translate: 0 -6px; } }
+@keyframes hero-breathe { 50% { opacity: 0.55; } }
+@keyframes hero-trail { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
