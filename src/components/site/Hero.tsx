@@ -1,13 +1,59 @@
+import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import heroVideo from "@/assets/flozera-hero.mp4.asset.json";
+import heroPoster from "@/assets/flozera-hero-poster.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { TAGLINE } from "@/lib/site";
 import { HeroPreview } from "./HeroPreview";
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayback = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (motionPreference.matches) {
+        video.pause();
+        video.currentTime = 0;
+      } else {
+        void video.play().catch(() => {
+          // The poster remains visible if a browser blocks autoplay.
+        });
+      }
+    };
+
+    syncPlayback();
+    motionPreference.addEventListener("change", syncPlayback);
+    return () => motionPreference.removeEventListener("change", syncPlayback);
+  }, []);
+
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <div className="container-page pb-10 pt-9 sm:pb-16 sm:pt-16 lg:pt-20">
+    <section className="relative isolate overflow-hidden border-b border-border bg-background">
+      <img
+        src={heroPoster.url}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={heroPoster.url}
+        aria-hidden="true"
+        className="hero-video pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+      >
+        <source src={heroVideo.url} type="video/mp4" />
+      </video>
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-background/60" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-background/95 via-background/65 to-background/25" aria-hidden="true" />
+      <div className="container-page relative pb-10 pt-9 sm:pb-16 sm:pt-16 lg:pt-20">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border pb-4">
           <p className="eyebrow">FLOZERA / AI &amp; Automation</p>
           <span className="font-mono text-xs text-muted-foreground">Morocco</span>
