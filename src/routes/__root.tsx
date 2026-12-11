@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "FLOZERA — AI & Automation" },
       { name: "description", content: "FLOZERA is a Moroccan AI & Automation company building content publishing systems, AI customer agents and custom business workflows." },
       { name: "author", content: "FLOZERA" },
+      { name: "google-site-verification", content: "Gedw0-A4Lc37gc6zbv1qoBL5DCuHkVzKrZVocT9eKJg" },
       { name: "theme-color", content: "#080B0A" },
       { property: "og:site_name", content: "FLOZERA" },
       { property: "og:type", content: "website" },
@@ -103,6 +104,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Geist+Mono:wght@400;500&display=swap",
+      },
+    ],
+    scripts: [
+      { src: "https://www.googletagmanager.com/gtm.js?id=GTM-TKFLBKH8", async: true },
+      {
+        children:
+          "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());",
       },
     ],
   }),
